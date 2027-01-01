@@ -1,0 +1,3286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>涂装基础复习题 · 刷题与复习</title>
+  <style>:root {
+  --ink: #14262e;
+  --ink-2: #20343e;
+  --paper: #f4efe4;
+  --paper-2: #ebe2d2;
+  --surface: #fffdf8;
+  --surface-2: #fbf7ef;
+  --line: #ddd2c0;
+  --line-strong: #c8baa5;
+  --muted: #68757a;
+  --accent: #b94820;
+  --accent-strong: #923512;
+  --accent-soft: #fbe6da;
+  --accent-line: #efb99f;
+  --success: #176d5b;
+  --success-soft: #e5f4ee;
+  --danger: #a23d34;
+  --danger-soft: #fbe9e6;
+  --gold: #8f6215;
+  --gold-soft: #fbf1d9;
+  --shadow: 0 18px 46px rgba(28, 32, 26, 0.09);
+  --shadow-soft: 0 8px 24px rgba(28, 32, 26, 0.07);
+  --radius: 24px;
+  --font-sans: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  --font-display: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+body.theme-orange {
+  --accent: #b94820;
+  --accent-strong: #923512;
+  --accent-soft: #fbe6da;
+  --accent-line: #efb99f;
+}
+
+body.theme-teal {
+  --accent: #086b65;
+  --accent-strong: #07534e;
+  --accent-soft: #dff2ed;
+  --accent-line: #a9d7cd;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255, 255, 255, 0.8), transparent 32rem),
+    linear-gradient(180deg, var(--paper) 0%, #f6f1e8 40%, var(--paper) 100%);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, white);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: relative;
+  z-index: 40;
+  color: #f8f1e3;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-inner {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  border-radius: 11px;
+  color: #fffaf2;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--accent) 80%, #ffbd99) 0%, var(--accent) 48%, #62200d 120%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brand-copy {
+  display: grid;
+  line-height: 1.22;
+}
+
+.brand-copy strong {
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+.brand-copy small {
+  margin-top: 3px;
+  color: #b8c5c7;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.header-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #dce2db;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.header-nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 46px 0 30px;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 470px;
+  height: 470px;
+  right: -160px;
+  top: -190px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 36%, color-mix(in srgb, var(--accent) 30%, transparent) 0%, transparent 38%),
+    radial-gradient(circle at 60% 62%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 44%),
+    repeating-radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 26%, transparent) 0 1px, transparent 1px 11px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 240px;
+  height: 240px;
+  right: 45px;
+  bottom: -150px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 15px;
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 36px;
+}
+
+.hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 7.2vw, 82px);
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+}
+
+.hero-tag {
+  margin: 13px 0 0;
+  color: var(--accent-strong);
+  font-family: Georgia, "Songti SC", "STSong", serif;
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.hero-desc {
+  max-width: 720px;
+  margin: 18px 0 0;
+  color: #566469;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(112px, 1fr));
+  gap: 12px;
+  align-self: end;
+}
+
+.hero-stat {
+  min-width: 116px;
+  padding: 15px 18px 13px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.7);
+  box-shadow: 0 8px 24px rgba(28, 32, 26, 0.04);
+  backdrop-filter: blur(8px);
+}
+
+.hero-stat b {
+  display: block;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.hero-stat span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #46565b;
+  background: rgba(255, 253, 248, 0.68);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.chip b {
+  color: var(--accent-strong);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+}
+
+.tabbar {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  margin-top: 8px;
+  border-top: 1px solid rgba(193, 179, 156, 0.55);
+  border-bottom: 1px solid rgba(193, 179, 156, 0.6);
+  background: rgba(246, 241, 232, 0.88);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
+.tabbar-inner {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #efe6d7;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #45565b;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.tab-btn[aria-selected="true"] {
+  color: #fffdf7;
+  background: var(--ink);
+  box-shadow: 0 6px 16px rgba(20, 38, 46, 0.2);
+}
+
+.tab-count {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tab-hint {
+  margin: 0;
+  color: #68757a;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+
+.tabpanel {
+  padding: 26px 0 70px;
+  scroll-margin-top: 84px;
+  animation: rise 280ms ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.source-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 2px 0 18px;
+  padding: 15px 18px;
+  border: 1px solid #e8ce9e;
+  border-radius: 17px;
+  color: #62470f;
+  background: var(--gold-soft);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.notice-mark {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+  border-radius: 50%;
+  color: #fff9e8;
+  background: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.source-notice strong {
+  display: block;
+  margin-bottom: 1px;
+  color: #5b3f08;
+  font-size: 13px;
+}
+
+.quiz-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  margin-bottom: 18px;
+  padding: 15px 17px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.78);
+  box-shadow: var(--shadow-soft);
+}
+
+.control-field {
+  display: grid;
+  gap: 5px;
+}
+
+.control-field > span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.control-field select {
+  min-width: 178px;
+  min-height: 42px;
+  padding: 7px 36px 7px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  color: var(--ink);
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.check-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  color: #42545a;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.check-control input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+
+.control-spacer {
+  flex: 1 1 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 19px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ink);
+  background: transparent;
+  font-weight: 750;
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: #fffdf8;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.btn-dark {
+  color: #fffdf8;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: #223b46;
+}
+
+.btn-outline {
+  border-color: var(--line-strong);
+  background: rgba(255, 253, 248, 0.7);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent-strong);
+}
+
+.btn-ghost {
+  color: #4c5c61;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 253, 248, 0.72);
+  color: var(--ink);
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+.quiz-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.side-card {
+  position: sticky;
+  top: 85px;
+  padding: 23px 20px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  color: #edf1e9;
+  background:
+    radial-gradient(circle at 88% 0%, color-mix(in srgb, var(--accent) 55%, transparent) 0%, transparent 40%),
+    linear-gradient(160deg, #162b34 0%, #0f1e25 100%);
+  box-shadow: 0 18px 38px rgba(15, 31, 37, 0.2);
+}
+
+.side-kicker {
+  margin: 0 0 2px;
+  color: #aebdc0;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+
+.side-title {
+  margin: 0;
+  color: #fff7e8;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ring-wrap {
+  display: grid;
+  place-items: center;
+  padding: 20px 0 12px;
+}
+
+.progress-ring {
+  --pct: 0;
+  --ring-color: #f09a62;
+  position: relative;
+  width: 138px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--ring-color, #f09a62) calc(var(--pct) * 1%), rgba(255, 255, 255, 0.11) 0);
+  transition: background 240ms ease;
+}
+
+.theme-teal .progress-ring {
+  --ring-color: #72d2c4;
+}
+
+.progress-ring::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: #12232b;
+}
+
+.ring-text {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 0;
+  line-height: 1.1;
+}
+
+.ring-text strong {
+  color: #fff7e8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 33px;
+  letter-spacing: -0.04em;
+}
+
+.ring-text span {
+  margin-top: 5px;
+  color: #b8c6c6;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.side-round {
+  margin: 0 0 14px;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  color: #cfdad9;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.side-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin: 0;
+}
+
+.side-stats div {
+  padding: 9px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.side-stats dt {
+  margin: 0;
+  color: #aebdc0;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.side-stats dd {
+  margin: 1px 0 0;
+  color: #fff7e8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.side-note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #b7c6c7;
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+
+.question-mount {
+  min-width: 0;
+}
+
+.question-card {
+  padding: clamp(22px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 86px;
+}
+
+.question-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  color: #fffdf7;
+  background: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.type-judge { background: #6d4e98; }
+.type-single { background: #2d6383; }
+.type-multi { background: #315d47; }
+.type-fill { background: #a8581e; }
+.type-term { background: #775537; }
+.type-short { background: #7a3e4d; }
+
+.source-tag {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #78510e;
+  background: var(--gold-soft);
+  border: 1px solid #e7ce9d;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-tag.disputed {
+  color: #8e3d32;
+  background: #fae8e4;
+  border-color: #edc0b7;
+}
+
+.q-index {
+  margin-left: auto;
+  color: #78878b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.q-index b {
+  color: var(--accent-strong);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.question-progress {
+  height: 4px;
+  margin: 17px 0 0;
+  border-radius: 999px;
+  background: #eee5d7;
+  overflow: hidden;
+}
+
+.question-progress > i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 50%, #e7b368) 100%);
+  transition: width 220ms ease;
+}
+
+.q-prompt {
+  margin: 28px 0 25px;
+  font-size: clamp(23px, 2.9vw, 33px);
+  font-weight: 780;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+
+.blank-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  margin: 0 3px;
+  padding: 0 8px;
+  border: 1px dashed var(--accent-line);
+  border-radius: 7px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+.q-hint {
+  margin: -10px 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.option-list {
+  display: grid;
+  gap: 11px;
+}
+
+.option {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fffefb;
+  text-align: left;
+  line-height: 1.72;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.option:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent-line);
+  background: #fffdf8;
+  box-shadow: 0 5px 14px rgba(30, 40, 32, 0.05);
+}
+
+.option:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.option .option-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  margin-top: -2px;
+  border: 1px solid #d8ccb8;
+  border-radius: 10px;
+  color: #3f5054;
+  background: #f7f1e6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.option[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.option[aria-pressed="true"] .option-mark {
+  border-color: var(--accent);
+  color: #fffdf8;
+  background: var(--accent);
+}
+
+.option.is-correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+  box-shadow: inset 0 0 0 1px var(--success);
+}
+
+.option.is-correct .option-mark {
+  border-color: var(--success);
+  color: #fffdf8;
+  background: var(--success);
+}
+
+.option.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.option.is-wrong .option-mark {
+  border-color: var(--danger);
+  color: #fffdf8;
+  background: var(--danger);
+}
+
+.option .option-result {
+  margin-left: auto;
+  align-self: center;
+  flex: 0 0 auto;
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.option.is-wrong .option-result {
+  color: var(--danger);
+}
+
+.fill-grid {
+  display: grid;
+  gap: 13px;
+}
+
+.blank-field {
+  display: grid;
+  gap: 6px;
+}
+
+.blank-field > label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+}
+
+.blank-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 13px;
+  color: var(--ink);
+  background: #fffefb;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.blank-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+  outline: none;
+}
+
+.blank-field input:disabled {
+  opacity: 1;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+}
+
+.blank-field.is-correct input {
+  border-color: var(--success);
+  background: var(--success-soft);
+  box-shadow: inset 0 0 0 1px var(--success);
+}
+
+.blank-field.is-wrong input {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.answer-box {
+  width: 100%;
+  min-height: 170px;
+  padding: 16px 17px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fffefb;
+  resize: vertical;
+  line-height: 1.8;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.answer-box:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.answer-box:disabled {
+  opacity: 1;
+  color: #33464d;
+  -webkit-text-fill-color: #33464d;
+  background: #fbf7ef;
+}
+
+.answer-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.feedback {
+  margin-top: 25px;
+  padding: 21px 22px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--gold);
+  border-radius: 17px;
+  background: var(--gold-soft);
+}
+
+.feedback.is-correct {
+  border-color: #b6dacc;
+  border-left-color: var(--success);
+  background: #edf8f3;
+}
+
+.feedback.is-wrong {
+  border-color: #e7bcb6;
+  border-left-color: var(--danger);
+  background: #fbefec;
+}
+
+.feedback.is-neutral {
+  border-color: #ead3a4;
+  border-left-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.feedback.is-soft {
+  border-color: var(--line);
+  border-left-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.feedback-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.feedback-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  color: #fffdf8;
+  background: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.is-correct .feedback-icon { background: var(--success); }
+.is-wrong .feedback-icon { background: var(--danger); }
+.is-soft .feedback-icon { background: var(--accent); }
+
+.feedback h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.feedback-kicker {
+  color: #825e22;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.is-correct .feedback-kicker { color: #24735e; }
+.is-wrong .feedback-kicker { color: #934139; }
+
+.answer-reveal {
+  margin: 15px 0 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(28, 38, 38, 0.09);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.answer-reveal + .answer-reveal {
+  margin-top: 8px;
+}
+
+.answer-reveal strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.answer-reveal p,
+.answer-reveal ul,
+.answer-reveal ol {
+  margin: 0;
+}
+
+.answer-reveal ul,
+.answer-reveal ol {
+  padding-left: 1.25em;
+}
+
+.answer-reveal li + li {
+  margin-top: 4px;
+}
+
+.answer-main {
+  font-weight: 700;
+}
+
+.why-text {
+  margin: 13px 0 0;
+  color: #374a50;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.selfcheck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px dashed rgba(50, 65, 64, 0.17);
+}
+
+.selfcheck > span {
+  margin-right: 3px;
+  color: #4c5f63;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.selfcheck .btn.is-picked {
+  color: #fffdf8;
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.question-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.question-actions .action-spacer {
+  flex: 1 1 7px;
+}
+
+.retry-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.summary-card {
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 43px);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.summary-lead {
+  max-width: 680px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 206px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: var(--surface-2);
+}
+
+.summary-ring .progress-ring {
+  width: 160px;
+  --ring-color: var(--accent);
+}
+
+.summary-ring .progress-ring::before {
+  background: var(--surface-2);
+}
+
+.summary-ring .ring-text strong {
+  color: var(--ink);
+  font-size: 40px;
+}
+
+.summary-ring .ring-text span {
+  color: var(--muted);
+}
+
+.summary-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(100px, 1fr));
+  gap: 11px;
+}
+
+.summary-metric {
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.66);
+}
+
+.summary-metric b {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 31px;
+  line-height: 1.15;
+}
+
+.summary-metric span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.wrong-review {
+  margin-top: 18px;
+  padding: 15px 18px;
+  border: 1px solid #e6bdb6;
+  border-radius: 15px;
+  background: #fdf3f1;
+}
+
+.wrong-review summary {
+  color: #82392f;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wrong-review ol {
+  margin: 11px 0 0;
+  padding-left: 1.7em;
+  color: #4d4643;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.wrong-review li + li {
+  margin-top: 5px;
+}
+
+.summary-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.review-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.review-head h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.review-head p {
+  max-width: 690px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.review-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.search-box {
+  flex: 1 1 300px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 45px;
+  padding: 5px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.search-box span {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+}
+
+.search-count {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.review-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 13px 0 21px;
+}
+
+.toc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 33px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #53656a;
+  background: rgba(255, 253, 248, 0.63);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.toc-link:hover {
+  border-color: var(--accent-line);
+  color: var(--accent-strong);
+  background: var(--surface);
+}
+
+.toc-link i {
+  color: var(--accent-strong);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.review-list {
+  display: grid;
+  gap: 14px;
+}
+
+.review-card {
+  scroll-margin-top: 88px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(25, 32, 28, 0.04);
+  overflow: hidden;
+}
+
+.review-card > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 19px 22px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background 160ms ease;
+}
+
+.review-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.review-card > summary:hover {
+  background: #fcf8ef;
+}
+
+.review-card[open] > summary {
+  border-bottom: 1px dashed var(--line);
+  background: linear-gradient(90deg, var(--surface-2), rgba(255, 253, 248, 0));
+}
+
+.review-num {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  border-radius: 12px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.review-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.review-tag {
+  display: inline-block;
+  margin-bottom: 3px;
+  color: var(--accent-strong);
+  font-size: 10.5px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.review-heading h3 {
+  margin: 0;
+  font-size: clamp(18px, 2.3vw, 23px);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+.chev {
+  flex: 0 0 auto;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--surface);
+  line-height: 1;
+  transition: transform 180ms ease, color 160ms ease;
+}
+
+.review-card[open] .chev {
+  transform: rotate(45deg);
+  color: var(--accent-strong);
+}
+
+.review-body {
+  padding: 20px 24px 25px;
+}
+
+.review-lead {
+  max-width: 810px;
+  margin: 0 0 19px;
+  color: #3f5359;
+  font-size: 16px;
+  font-weight: 580;
+  line-height: 1.9;
+}
+
+.review-body > :last-child {
+  margin-bottom: 0;
+}
+
+.block-p {
+  margin: 13px 0;
+  color: #33464c;
+  line-height: 1.9;
+}
+
+.bullet-list,
+.step-list {
+  display: grid;
+  gap: 8px;
+  margin: 15px 0;
+  padding-left: 1.4em;
+  color: #33464c;
+  line-height: 1.88;
+}
+
+.bullet-list li::marker {
+  color: var(--accent);
+  font-size: 0.85em;
+}
+
+.step-list {
+  counter-reset: study-step;
+  list-style: none;
+  padding-left: 0;
+}
+
+.step-list li {
+  position: relative;
+  padding-left: 46px;
+  min-height: 31px;
+}
+
+.step-list li::before {
+  counter-increment: study-step;
+  content: counter(study-step);
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fffdf8;
+  background: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.table-wrap {
+  width: 100%;
+  margin: 16px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffefb;
+  -webkit-overflow-scrolling: touch;
+}
+
+.study-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.78;
+}
+
+.study-table th,
+.study-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #ede5d8;
+}
+
+.study-table thead th {
+  color: #fff9e9;
+  background: #233942;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.study-table tbody th {
+  width: 21%;
+  color: var(--accent-strong);
+  background: #fbf4e9;
+  font-weight: 750;
+}
+
+.study-table tbody tr:nth-child(even) td,
+.study-table tbody tr:nth-child(even) th {
+  background-color: #fcf9f3;
+}
+
+.study-table tbody tr:nth-child(even) th {
+  background-color: #f8f0e3;
+}
+
+.study-table tbody tr:last-child th,
+.study-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.info-card {
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fcf8f0;
+}
+
+.info-card strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--accent-strong);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.info-card p {
+  margin: 0;
+  color: #3f5257;
+  font-size: 13px;
+  line-height: 1.78;
+}
+
+.callout {
+  margin: 15px 0;
+  padding: 15px 17px 15px 18px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 11px;
+  background: var(--accent-soft);
+}
+
+.callout-title {
+  margin: 0 0 5px;
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 820;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.callout p {
+  margin: 0;
+  color: #394c50;
+  font-size: 13.5px;
+  line-height: 1.88;
+}
+
+.callout.tone-warn {
+  border-color: #e8cda0;
+  border-left-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.callout.tone-warn .callout-title {
+  color: #6e4b0d;
+}
+
+.callout.tone-tip {
+  border-color: #d8d1bf;
+  border-left-color: var(--ink-2);
+  background: #f2eee3;
+}
+
+.callout.tone-tip .callout-title {
+  color: var(--ink);
+}
+
+.editorial-card {
+  margin-top: 28px;
+  border-color: #d8c8aa;
+  background: #fbf5e9;
+}
+
+.editorial-card > summary {
+  background: transparent;
+}
+
+.editorial-card .review-num {
+  color: #6c4e14;
+  background: #f1dfba;
+}
+
+.editorial-body {
+  display: grid;
+  gap: 12px;
+}
+
+.editorial-item {
+  padding: 13px 15px;
+  border: 1px solid #e5d7bd;
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.6);
+}
+
+.editorial-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #694d17;
+  font-size: 13.5px;
+}
+
+.editorial-item p {
+  margin: 0;
+  color: #48504b;
+  font-size: 13.3px;
+  line-height: 1.88;
+}
+
+.no-results {
+  padding: 28px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 15px;
+  color: var(--muted);
+  background: rgba(255, 253, 248, 0.6);
+  text-align: center;
+}
+
+.site-footer {
+  padding: 25px 0 42px;
+  color: #6c7a7d;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- index / collection page ---------- */
+
+.home-hero {
+  padding: 64px 0 34px;
+}
+
+.home-hero .eyebrow {
+  margin-bottom: 18px;
+}
+
+.home-hero h1 {
+  max-width: 940px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 7.3vw, 86px);
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.065em;
+}
+
+.home-hero h1 em {
+  position: relative;
+  color: var(--accent);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.home-hero h1 em::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 1%;
+  bottom: 0.05em;
+  height: 0.09em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+  transform: rotate(-1.2deg);
+}
+
+.home-lead {
+  max-width: 770px;
+  margin: 23px 0 0;
+  color: #516066;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.95;
+}
+
+.home-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.tally-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.72);
+  color: #4c5d62;
+  font-size: 12px;
+}
+
+.tally-pill b {
+  color: var(--accent-strong);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+}
+
+.library {
+  padding: 16px 0 14px;
+}
+
+.library-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.library-title::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.deck-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 365px;
+  padding: 27px 28px 25px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--deck-accent);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.deck-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 52px rgba(28, 32, 26, 0.11);
+}
+
+.deck-card::after {
+  content: attr(data-big-number);
+  position: absolute;
+  right: 15px;
+  top: -25px;
+  z-index: 0;
+  color: color-mix(in srgb, var(--deck-accent) 8%, transparent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 190px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.1em;
+  pointer-events: none;
+}
+
+.deck-orange { --deck-accent: #b94820; --deck-soft: #fbe6da; }
+.deck-teal { --deck-accent: #086b65; --deck-soft: #dff2ed; }
+
+.deck-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.deck-index {
+  color: var(--deck-accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.deck-source {
+  max-width: 75%;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #69777b;
+  background: rgba(255, 253, 248, 0.72);
+  font-size: 10.5px;
+  line-height: 1.5;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.deck-card h2 {
+  position: relative;
+  z-index: 1;
+  margin: 20px 0 0;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+
+.deck-sub {
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 0;
+  color: var(--deck-accent);
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.deck-desc {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 12px 0 0;
+  color: #56656a;
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+.deck-tags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 17px 0 18px;
+}
+
+.deck-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  color: #43565b;
+  background: var(--deck-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.deck-tag b {
+  color: var(--deck-accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+}
+
+.deck-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.deck-count {
+  line-height: 1.15;
+}
+
+.deck-count strong {
+  display: block;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.deck-count span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.deck-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 17px;
+  border-radius: 999px;
+  color: #fffdf8;
+  background: var(--deck-accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.deck-enter:hover {
+  transform: translateX(3px);
+  filter: brightness(0.93);
+}
+
+.deck-enter span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.howto {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.howto-item {
+  padding: 19px 20px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: rgba(255, 253, 248, 0.6);
+}
+
+.howto-num {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 9px;
+  border-radius: 50%;
+  color: #fffdf7;
+  background: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.howto-item h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.howto-item p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.reality-check {
+  margin-top: 24px;
+  padding: 23px 25px;
+  border: 1px solid #dfcdae;
+  border-radius: 21px;
+  background: #fbf3e3;
+}
+
+.reality-check h2 {
+  margin: 0;
+  color: #664714;
+  font-size: 18px;
+}
+
+.reality-check > p {
+  max-width: 900px;
+  margin: 7px 0 0;
+  color: #584d39;
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.conflict-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.conflict-item {
+  padding: 13px 14px;
+  border: 1px solid #e5d5b8;
+  border-radius: 13px;
+  background: rgba(255, 253, 248, 0.55);
+}
+
+.conflict-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #6c4a12;
+  font-size: 13px;
+}
+
+.conflict-item span {
+  display: block;
+  color: #544e42;
+  font-size: 12px;
+  line-height: 1.78;
+}
+
+.home-footer {
+  margin-top: 15px;
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .hero-stats {
+    justify-content: start;
+    max-width: 360px;
+  }
+  .quiz-layout {
+    grid-template-columns: 1fr;
+  }
+  .side-card {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    align-items: center;
+    gap: 0 12px;
+    padding: 18px 20px;
+  }
+  .side-kicker,
+  .side-title {
+    grid-column: 1;
+  }
+  .ring-wrap {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    padding: 0;
+  }
+  .progress-ring {
+    width: 112px;
+  }
+  .ring-text strong {
+    font-size: 27px;
+  }
+  .side-round {
+    grid-column: 1;
+    margin-bottom: 0;
+    justify-self: start;
+    padding: 6px 10px;
+  }
+  .side-stats {
+    grid-column: 1 / -1;
+    margin-top: 14px;
+  }
+  .side-note {
+    grid-column: 1 / -1;
+    margin-top: 13px;
+  }
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .summary-ring {
+    justify-self: center;
+  }
+  .deck-grid {
+    grid-template-columns: 1fr;
+  }
+  .deck-card {
+    min-height: 335px;
+  }
+  .howto {
+    grid-template-columns: 1fr;
+  }
+  .conflict-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    width: min(100% - 26px, 1120px);
+  }
+  .header-inner {
+    min-height: 62px;
+  }
+  .brand-copy small {
+    display: none;
+  }
+  .header-nav a {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .hero {
+    padding-top: 34px;
+  }
+  .hero h1 {
+    letter-spacing: -0.055em;
+  }
+  .hero-stats {
+    gap: 8px;
+  }
+  .hero-stat {
+    min-width: 0;
+    padding: 11px 14px;
+  }
+  .hero-stat b {
+    font-size: 30px;
+  }
+  .tabbar-inner {
+    min-height: 60px;
+  }
+  .tabs {
+    width: 100%;
+  }
+  .tab-btn {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 12px;
+  }
+  .tab-hint {
+    display: none;
+  }
+  .tabpanel {
+    padding-top: 18px;
+  }
+  .quiz-controls {
+    align-items: stretch;
+    gap: 10px;
+  }
+  .control-field {
+    flex: 1 1 160px;
+  }
+  .control-field select {
+    width: 100%;
+    min-width: 0;
+  }
+  .quiz-controls .btn {
+    flex: 0 1 auto;
+  }
+  .question-card,
+  .summary-card {
+    border-radius: 20px;
+  }
+  .q-index {
+    width: 100%;
+    margin-left: 0;
+  }
+  .q-prompt {
+    margin-top: 21px;
+  }
+  .option {
+    padding: 13px 13px;
+    gap: 11px;
+  }
+  .option .option-mark {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    font-size: 16px;
+  }
+  .option .option-result {
+    display: none;
+  }
+  .feedback {
+    padding: 18px 17px;
+  }
+  .question-actions .retry-note {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .summary-metrics {
+    grid-template-columns: 1fr;
+  }
+  .summary-metric {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .summary-metric b {
+    font-size: 25px;
+  }
+  .review-card > summary {
+    padding: 15px 15px;
+    gap: 11px;
+  }
+  .review-num {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    font-size: 16px;
+  }
+  .review-body {
+    padding: 16px 16px 20px;
+  }
+  .review-tools .search-count {
+    flex-basis: 100%;
+  }
+  .home-hero {
+    padding-top: 40px;
+  }
+  .home-hero h1 {
+    letter-spacing: -0.055em;
+  }
+  .deck-card {
+    padding: 22px 20px 21px;
+  }
+  .deck-bottom {
+    align-items: center;
+  }
+  .deck-count strong {
+    font-size: 36px;
+  }
+  .site-footer .wrap {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .site-header,
+  .tabbar,
+  .quiz-controls,
+  .site-footer,
+  .review-tools,
+  .review-toc,
+  .source-notice {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .review-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .tabpanel {
+    padding: 0;
+  }
+}
+</style>
+</head>
+<body class="theme-teal">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="返回双资料练习本">
+        <span class="brand-mark" aria-hidden="true">涂</span>
+        <span class="brand-copy"><strong>涂装基础复习</strong><small>双资料练习本</small></span>
+      </a>
+      <nav class="header-nav" aria-label="页面导航">
+        <a href="index.html">资料合集</a>
+        <a href="涂装基础复习_理解型.html">换到 PPT →</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">资料二 · 原稿题库</p>
+      <div class="hero-grid">
+        <div>
+          <h1>涂装基础复习题</h1>
+          <p class="hero-tag">解释 · 填空 · 判断 · 单选 · 多选 · 叙述</p>
+          <p class="hero-desc">从《复习.doc》整理出 124 道可练题：重复的选择题只留一次，原稿中句意与√/×相反、彼此冲突的地方均已标出。</p>
+        </div>
+        <div class="hero-stats" aria-label="资料规模">
+          <div class="hero-stat"><b>124</b><span>道可练习题</span></div>
+          <div class="hero-stat"><b>9</b><span>个复习专题</span></div>
+        </div>
+      </div>
+      <div class="hero-chips" aria-label="题型数量"><span class="chip"><b>12</b>名词解释</span><span class="chip"><b>20</b>填空</span><span class="chip"><b>40</b>判断</span><span class="chip"><b>13</b>单选</span><span class="chip"><b>19</b>多选</span><span class="chip"><b>20</b>简答</span></div>
+    </div>
+  </section>
+
+  <div class="tabbar" id="studyTabs">
+    <div class="wrap tabbar-inner">
+      <div class="tabs" role="tablist" aria-label="学习模式">
+        <button class="tab-btn" id="tab-quiz" type="button" role="tab" aria-controls="quizPanel" aria-selected="true">
+          刷题 <span class="tab-count" id="tab-quiz-count">0/124</span>
+        </button>
+        <button class="tab-btn" id="tab-review" type="button" role="tab" aria-controls="reviewPanel" aria-selected="false">
+          复习讲义
+        </button>
+      </div>
+      <p class="tab-hint">答题记录自动存在这台设备的浏览器里</p>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="tabpanel" id="quizPanel" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="source-notice"><span class="notice-mark" aria-hidden="true">!</span><div><strong>原稿校订提示</strong>这份原稿有明显校订需求：12 道判断题的句意与括号里的 √/× 相反；部分单选实际是多选；≤60℃ 与 PPT 的 ≤50℃ 不同；羽状边砂纸终点、以及“检查薄处”的说法也前后不一致。页面保留了原考点，但把矛盾单独标出，不把猜测当作确定答案。题目与答案来自《复习.doc》；解析中写“PPT 补充”的是跨资料说明，不是本题判分依据。</div></div>
+      <div class="quiz-controls" aria-label="练习设置">
+        <label class="control-field" for="typeFilter"><span>题型</span>
+          <select id="typeFilter"><option value="all">全部题型（124）</option><option value="judge">判断题（40）</option><option value="single">单选题（13）</option><option value="multi">多选题（19）</option><option value="fill">填空题（20）</option><option value="term">名词解释（12）</option><option value="short">简答题（20）</option></select>
+        </label>
+        <label class="check-control" for="shuffleToggle">
+          <input id="shuffleToggle" type="checkbox" checked> <span>随机题序</span>
+        </label>
+        <span class="control-spacer"></span>
+        <button type="button" class="btn btn-outline btn-small" id="restartRound">重开本轮</button>
+      </div>
+      <div class="quiz-layout">
+        <div id="sideMount"></div>
+        <div class="question-mount" id="questionMount"></div>
+      </div>
+      <noscript><div class="source-notice"><span class="notice-mark">!</span><div><strong>需要启用 JavaScript</strong>答题与查看答案依赖脚本；本页面离线运行，不需要联网。</div></div></noscript>
+    </section>
+
+    <section class="tabpanel" id="reviewPanel" role="tabpanel" aria-labelledby="tab-review" hidden>
+      <div class="review-head">
+        <div>
+          <p class="eyebrow">复习讲义</p>
+          <h2>把题目背后的知识，串起来看。</h2>
+          <p>按主题整理的考点、参数与易错点；可以搜索，也可以直接跳到某个专题。</p>
+        </div>
+      </div>
+      <div class="review-tools">
+        <label class="search-box" for="reviewSearch">
+          <span aria-hidden="true">⌕</span>
+          <input id="reviewSearch" type="search" placeholder="搜索关键词，例如：羽状边、固化剂、3 m/s…" autocomplete="off">
+        </label>
+        <span class="search-count" id="reviewSearchCount">显示 9 / 9 个专题</span>
+        <button type="button" class="btn btn-small btn-outline" id="expandAll">展开全部</button>
+        <button type="button" class="btn btn-small btn-outline" id="collapseAll">收起全部</button>
+      </div>
+      <nav class="review-toc" aria-label="专题目录"><button type="button" class="toc-link" data-jump="doc-01"><i>01</i>总览</button><button type="button" class="toc-link" data-jump="doc-02"><i>02</i>材料</button><button type="button" class="toc-link" data-jump="doc-03"><i>03</i>喷枪</button><button type="button" class="toc-link" data-jump="doc-04"><i>04</i>安全</button><button type="button" class="toc-link" data-jump="doc-05"><i>05</i>底材与底漆</button><button type="button" class="toc-link" data-jump="doc-06"><i>06</i>打磨</button><button type="button" class="toc-link" data-jump="doc-07"><i>07</i>原子灰</button><button type="button" class="toc-link" data-jump="doc-08"><i>08</i>烘烤与漆房</button><button type="button" class="toc-link" data-jump="doc-09"><i>09</i>总表</button><button type="button" class="toc-link" data-jump="editorial"><i>!</i>校订说明</button></nav>
+      <div class="review-list" id="reviewList">
+        <details class="review-card" id="doc-01" open><summary><span class="review-num">01</span><span class="review-heading"><span class="review-tag">总览</span><h3>涂装的对象、作用与两大类</h3></span><span class="chev" aria-hidden="true">+</span></summary><div class="review-body"><p class="review-lead">先把“是什么、为什么涂、在哪涂”说清楚，后面的材料与工艺才有位置。</p><div class="callout tone-tip"><div class="callout-title">这份讲义的来源</div><p>《复习.doc》通篇是题目和答案，没有独立讲义正文。下面的专题以答案要点为主按主题归并；标注“PPT 补充”或“联系资料一”的内容是帮助理解的对照，不属于 DOC 原文。</p></div><div class="callout tone-key"><div class="callout-title">汽车涂装的基本要素</div><p>被涂物（车身板件）、涂料、涂装工艺与设备、涂装环境（作业条件）等要素的统称。</p></div><div class="info-cards"><div class="info-card"><strong>保护作用</strong><p>防腐蚀、防锈、耐候，延长车身使用寿命。</p></div><div class="info-card"><strong>装饰作用</strong><p>美观、色彩，提升外观质量。</p></div><div class="info-card"><strong>标识与价值提升</strong><p>识别车辆，提高商品价值。</p></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">类型</th><th scope="col">定义</th><th scope="col">特点与内容</th></tr></thead><tbody><tr><th scope="row">制造涂装（原厂涂装）</th><td>新车制造过程中在工厂完成的原厂涂装。</td><td>含电泳底漆、中涂、底色漆、清漆等；工艺规范，自动化程度高。</td></tr><tr><th scope="row">修复涂装</th><td>对使用中损伤的漆面进行局部或整车修复。</td><td>需除旧漆、打磨羽状边、刮原子灰、施涂底漆及面漆；手工操作多、针对性强。</td></tr></tbody></table></div><ul class="bullet-list"><li>汽车涂装环境（作业条件）包括：温度、湿度、洁净度（防尘）、通风与气流组织、照明、气压（喷烤漆房微正压）等。</li><li>涂装不只靠“认真刻苦”：还要专业技能、标准流程、安全防护、材料配套与设备操作。</li><li>修复涂装的目标是颜色与光泽匹配；制造涂装是整车厂流水线上的多层配套涂装。</li></ul></div></details><details class="review-card" id="doc-02" open><summary><span class="review-num">02</span><span class="review-heading"><span class="review-tag">材料</span><h3>涂料四大组成：谁成膜、谁遮盖、谁挥发、谁改善</h3></span><span class="chev" aria-hidden="true">+</span></summary><div class="review-body"><p class="review-lead">成膜物质主要是树脂；溶剂施工后挥发；助剂用量少但作用大。</p><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">组成</th><th scope="col">作用</th></tr></thead><tbody><tr><th scope="row">树脂（成膜物质）</th><td>形成连续涂膜；决定附着力、硬度、耐候性等基本性能；黏结颜料并附着于被涂物表面。</td></tr><tr><th scope="row">颜料（含体质颜料）</th><td>赋予颜色和遮盖力；体质颜料可增加厚度、改善打磨性。</td></tr><tr><th scope="row">溶剂（稀释剂）</th><td>溶解或稀释树脂，调节黏度和施工性能；施工后挥发掉，不构成涂膜。</td></tr><tr><th scope="row">助剂（添加剂）</th><td>用量很少但能显著改善涂料或涂膜性能，如固化、催干、流平、消泡、防沉、分散等。</td></tr></tbody></table></div><div class="callout tone-key"><div class="callout-title">三个定义要会背</div><p>成膜物质：涂料中能形成连续涂膜的物质，主要是树脂，是涂料的基础。溶剂：溶解或稀释树脂、调节黏度和施工性能的挥发性液体，施工后挥发，不构成涂膜。助剂：用量少但显著改善涂料或涂膜性能的添加剂。</p></div><div class="callout tone-tip"><div class="callout-title">配方思维</div><p>四者各司其职：树脂成膜、颜料着色遮盖、溶剂调节黏度和施工性能、助剂改善涂料或涂膜性能。</p></div></div></details><details class="review-card" id="doc-03" open><summary><span class="review-num">03</span><span class="review-heading"><span class="review-tag">喷枪</span><h3>喷枪操作四项要求：数值要记全</h3></span><span class="chev" aria-hidden="true">+</span></summary><div class="review-body"><p class="review-lead">枪距、枪速、角度、搭接四项都指向同一件事：让漆膜厚度均匀。</p><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">要求</th><th scope="col">具体做法</th></tr></thead><tbody><tr><th scope="row">枪距适当</th><td>一般保持 15～20 cm 左右。</td></tr><tr><th scope="row">枪速均匀</th><td>匀速一致，不要忽快忽慢。</td></tr><tr><th scope="row">走枪方向</th><td>枪身垂直于板件表面（板面），约 90°。</td></tr><tr><th scope="row">扇面搭接</th><td>搭接均匀，一般搭接 1/2～2/3。</td></tr></tbody></table></div><div class="callout tone-key"><div class="callout-title">四个关键词</div><p>枪距 · 枪速 · 垂直 · 搭接。只写“四要”不写数值，填空题会丢分。</p></div><div class="callout tone-tip"><div class="callout-title">联系资料一</div><p>PPT 用距离、角度、速度、重叠量讲流挂与干喷。DOC 把“枪距 15～20 cm”和“搭接 1/2～2/3”具体化，两者可一起记。</p></div></div></details><details class="review-card" id="doc-04" open><summary><span class="review-num">04</span><span class="review-heading"><span class="review-tag">安全</span><h3>人体防护、危险源与呼吸/皮肤防护</h3></span><span class="chev" aria-hidden="true">+</span></summary><div class="review-body"><p class="review-lead">眼睛、呼吸道、皮肤是三个关键易伤部位；有害溶剂蒸气、粉尘、漆雾和电气设备都不能忽略。</p><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">关键部位</th><th scope="col">主要危害</th><th scope="col">防护措施</th></tr></thead><tbody><tr><th scope="row">眼睛（眼部）</th><td>漆雾、溶剂等刺激。</td><td>戴护目镜或防护眼镜。</td></tr><tr><th scope="row">呼吸系统（呼吸道/肺部）</th><td>有机溶剂蒸气、漆雾、打磨粉尘。</td><td>防毒面具（活性炭滤毒罐）。</td></tr><tr><th scope="row">皮肤（手部等）</th><td>涂料、清洗溶剂脱脂、刺激、过敏或经皮吸收。</td><td>防溶剂手套（耐化学品手套）、防护服。</td></tr></tbody></table></div><div class="callout tone-key"><div class="callout-title">为什么要防护</div><p>涂料和溶剂挥发的有毒有害蒸气被吸入，会损害呼吸系统甚至中毒；溶剂接触皮肤会脱脂、刺激、过敏或经皮吸收中毒。所以呼吸和皮肤防护必须做。</p></div><ul class="bullet-list"><li>喷漆房内操作，操作人员应站在气流的上风方向；同时要注意通风。</li><li>普通口罩不能有效防护有机溶剂蒸气，应使用防毒面具（活性炭滤毒罐）。</li><li>皮肤接触溶剂后应用清水冲洗，但仍需做好防护（戴防溶剂手套等），不能只靠冲洗。</li><li>刮涂原子灰时：防毒面具、护目镜、防溶剂手套、防护服；必要时再加防护帽、防尘口罩。</li></ul><div class="info-cards"><div class="info-card"><strong>火灾、爆炸</strong><p>易燃易爆溶剂、涂料存放与使用不当。</p></div><div class="info-card"><strong>中毒与呼吸道伤害</strong><p>有毒有害溶剂挥发。</p></div><div class="info-card"><strong>粉尘与漆雾</strong><p>打磨粉尘、漆雾造成职业健康危害。</p></div><div class="info-card"><strong>电气与机械</strong><p>用电设备、烤灯、打磨机、举升设备等。</p></div></div><div class="callout tone-tip"><div class="callout-title">还有两类环境隐患</div><p>滑倒、绊倒；通风不良。回答“车间有哪些安全隐患”时，不要只写火灾和中毒。</p></div></div></details><details class="review-card" id="doc-05" open><summary><span class="review-num">05</span><span class="review-heading"><span class="review-tag">底材与底漆</span><h3>裸金属、环氧底漆与刮原子灰前的表面</h3></span><span class="chev" aria-hidden="true">+</span></summary><div class="review-body"><p class="review-lead">表面处理做到“净、干、无油”，环氧底漆做到“薄、全、固化”。</p><ol class="step-list"><li>裸金属表面先吹尘、除油，去除油污和粉尘。</li><li>施涂环氧底漆：薄涂、不漏涂，避免流挂。</li><li>环氧底漆必须完全固化后，才能进行下一道工序。</li><li>固化后可用菜瓜布处理去光。PPT 补充：拉毛可增强层间附着力。</li></ol><div class="callout tone-warn"><div class="callout-title">用溶剂擦过，不等于马上能刮</div><p>若被涂表面有油污，用溶剂擦拭后必须等溶剂挥发、表面干透后再刮涂原子灰；不能擦完立即刮。残留溶剂或水分会在原子灰下形成气泡或龟裂。</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">刮涂原子灰前</th><th scope="col">要求</th></tr></thead><tbody><tr><th scope="row">干</th><td>表面必须干透，无水分、无残留溶剂。</td></tr><tr><th scope="row">净</th><td>除油、吹尘、清洁，无油污、无粉尘。</td></tr><tr><th scope="row">裸金属</th><td>先施涂环氧底漆并固化。</td></tr></tbody></table></div></div></details><details class="review-card" id="doc-06" open><summary><span class="review-num">06</span><span class="review-heading"><span class="review-tag">打磨</span><h3>砂纸、羽状边、碳粉指示层与完工标准</h3></span><span class="chev" aria-hidden="true">+</span></summary><div class="review-body"><p class="review-lead">由粗到细、逐级打磨；磨到裸金属边缘即止；羽状边要平顺无台阶。</p><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">砂纸形状/材料</th><th scope="col">用途</th></tr></thead><tbody><tr><th scope="row">矩形砂纸</th><td>多用于手工打磨。</td></tr><tr><th scope="row">圆盘形砂纸</th><td>用于机械（打磨机）打磨。</td></tr><tr><th scope="row">砂带</th><td>主要用于机械打磨。</td></tr><tr><th scope="row">砂纸、精磨砂棉、菜瓜布、砂带</th><td>均可在汽车涂装打磨中使用（按工序选择）。</td></tr></tbody></table></div><div class="callout tone-key"><div class="callout-title">目数方向</div><p>砂纸数码越大，磨料越细：80# 粗，240# 细，600# 更细。跳号使用容易留下砂纸痕迹；应由粗砂纸到细砂纸逐级打磨，让粗痕逐级消除。</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">砂纸型号</th><th scope="col">原稿给出的使用位置</th></tr></thead><tbody><tr><th scope="row">80#</th><td>打磨原子灰中间凸起处。</td></tr><tr><th scope="row">120#</th><td>打磨羽状边外 10 mm 处。</td></tr><tr><th scope="row">180#</th><td>打磨羽状边再出外 20 mm 处。</td></tr><tr><th scope="row">240#</th><td>打磨羽状边又再出外 20 mm 处。</td></tr></tbody></table></div><div class="callout tone-key"><div class="callout-title">羽状边</div><p>目的：使新旧漆层之间平顺过渡，避免出现台阶。顺序：由粗到细逐级打磨，常用 80# → 120# → 180# → 240#。不要磨穿；磨穿会破坏防腐层、扩大损伤；该磨到裸金属边缘即止。</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">碳粉指示层</th><th scope="col">要点</th></tr></thead><tbody><tr><th scope="row">作用</th><td>检验打磨后的缺陷、指示高点、检查旧漆残留。</td></tr><tr><th scope="row">用法</th><td>打磨前/打磨过程中施涂；打磨后观察残留。</td></tr><tr><th scope="row">不是</th><td>不是“更换砂纸时才用”。</td></tr></tbody></table></div><div class="callout tone-tip"><div class="callout-title">磨穿 / 磨不透</div><p>磨穿：打磨过度，把涂层或原子灰层磨透露出底材/裸金属，甚至损伤板件。磨不透：打磨不足，旧漆层或缺陷未被磨除，表面未达到要求。</p></div></div></details><details class="review-card" id="doc-07" open><summary><span class="review-num">07</span><span class="review-heading"><span class="review-tag">原子灰</span><h3>原子灰：配比、搅拌、分道与固化</h3></span><span class="chev" aria-hidden="true">+</span></summary><div class="review-body"><p class="review-lead">材料、表面、层厚、干燥四个环节，任何一个没控制住都可能起泡、开裂或不干。</p><div class="info-cards"><div class="info-card"><strong>组成</strong><p>原子灰由基料和固化剂两部分组成，使用时按比例混合。</p></div><div class="info-card"><strong>取用与搅拌</strong><p>基料和固化剂取用前都应充分搅拌、拌和均匀；基料静置后颜料会沉降。</p></div><div class="info-card"><strong>看颜色</strong><p>基料与固化剂采用不同颜色相区别；混合后颜色一致，可辅助判断混合比例与搅拌是否到位。</p></div><div class="info-card"><strong>封盖</strong><p>原子灰罐每次用后必须盖好，以防溶剂蒸发；敞口会结皮、比例失调。</p></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">固化剂用量</th><th scope="col">干燥结果</th></tr></thead><tbody><tr><th scope="row">过多</th><td>干燥后易开裂。</td></tr><tr><th scope="row">过少</th><td>难以固化干燥。</td></tr><tr><th scope="row">容许范围</th><td>有一定范围，可随气温变化调整，但不能随意加入。</td></tr></tbody></table></div><ul class="bullet-list"><li>刮涂前表面必须干透，并做到除油、吹尘、清洁。</li><li>每道都要充分干燥后再刮下一道；第一道也不能省。</li><li>每道一两个来回刮平，手法要快、要稳，不可来回拖拉。</li><li>控制层厚，多层薄刮；一次过厚容易收缩开裂。</li><li>混合后应在规定时间内用完，超过适用期后不得继续使用。</li></ul><div class="callout tone-warn"><div class="callout-title">“检查薄处”是原稿的自相矛盾点</div><p>本资料的填空题把“薄处”写成答案，但同一资料的判断题又把“应检查薄处”判为错误；PPT 还说明薄处先干、厚处后干，应综合颜色与硬度，厚处需重点确认。本页不把“薄处”当作确定答案，填空题第 17 题已标为存疑、不计对错。</p></div></div></details><details class="review-card" id="doc-08" open><summary><span class="review-num">08</span><span class="review-heading"><span class="review-tag">烘烤与漆房</span><h3>红外线烤灯、喷烤漆房、气流与通风</h3></span><span class="chev" aria-hidden="true">+</span></summary><div class="review-body"><p class="review-lead">加热固化用红外线；漆房气流自上而下、约 3 m/s；内部微正压；由边小门进出。</p><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">项目</th><th scope="col">《复习.doc》口径</th><th scope="col">要点/原因</th></tr></thead><tbody><tr><th scope="row">固化方式</th><td>红外线烤灯的效果优于太阳光、日光灯和热空气。</td><td>红外线烤灯更可靠。</td></tr><tr><th scope="row">烤灯距离</th><td>距板件约 70 cm。</td><td>不是越近越好。</td></tr><tr><th scope="row">板件温度</th><td>不宜超过 60 ℃。</td><td>注意：PPT 写 ≤ 50 ℃，两份资料不一致。</td></tr><tr><th scope="row">喷烤漆房功能</th><td>喷漆 + 烤漆两种功能结合。</td><td>汽整实训中心和多数修理厂使用喷烤漆房。</td></tr><tr><th scope="row">内部气压</th><td>微正压（正压）。</td><td>防止外部灰尘进入，保持漆面清洁。</td></tr><tr><th scope="row">气流方向</th><td>自上而下（垂直向下）。</td><td>压住漆雾，避免漆雾进入呼吸区域、减少回落污染。</td></tr><tr><th scope="row">气流速度</th><td>约 3 米/秒。</td><td>配合通风与气流组织。</td></tr><tr><th scope="row">人员进出</th><td>由边小门进出。</td><td>减少气流扰动和灰尘带入。</td></tr></tbody></table></div><div class="callout tone-key"><div class="callout-title">通风与气流组织为什么重要</div><p>及时排除有毒有害溶剂蒸气和漆雾；保证操作人员呼吸区域空气清洁；防止漆雾扩散、粉尘污染涂面；气流自上而下、约 3 m/s，配合微正压保证涂装质量与安全。</p></div><div class="callout tone-warn"><div class="callout-title">压强不要答反</div><p>喷漆房内是微正压，用来防止外部灰尘进入；负压用于排风除尘系统。</p></div></div></details><details class="review-card" id="doc-09" open><summary><span class="review-num">09</span><span class="review-heading"><span class="review-tag">总表</span><h3>数字、顺序与“完工放行”清单</h3></span><span class="chev" aria-hidden="true">+</span></summary><div class="review-body"><p class="review-lead">把散落在题目里的数字和标准集中看一遍，再用清单检查自己是否真的会做。</p><div class="table-wrap" tabindex="0" role="region" aria-label="对比表格，可横向滚动"><table class="study-table"><thead><tr><th scope="col">项目</th><th scope="col">记法</th></tr></thead><tbody><tr><th scope="row">喷枪枪距</th><td>15～20 cm。</td></tr><tr><th scope="row">扇面搭接</th><td>1/2～2/3。</td></tr><tr><th scope="row">红外烤灯距板件</th><td>约 70 cm。</td></tr><tr><th scope="row">板件温度（DOC）</th><td>不宜超过 60 ℃（PPT 写 ≤ 50 ℃）。</td></tr><tr><th scope="row">喷漆房气流</th><td>自上而下，约 3 m/s。</td></tr><tr><th scope="row">喷漆房气压</th><td>微正压（正压）。</td></tr><tr><th scope="row">羽状边砂纸顺序</th><td>80# → 120# → 180# → 240#。</td></tr><tr><th scope="row">刮涂原子灰</th><td>一两个来回；快、稳；不可来回拖拉。</td></tr></tbody></table></div><ul class="bullet-list"><li>打磨完工：羽状边平顺、无台阶；表面无旧漆、无缺陷；清洁、干透；达到规定砂纸型号与粗糙度。</li><li>裸金属：吹尘、除油 → 环氧底漆薄涂不漏涂 → 完全固化 → 菜瓜布处理去光。</li><li>涂装前表面：干透、除油、吹尘、清洁，无油污/粉尘/水分。</li><li>安全底线：呼吸、眼睛、皮肤三处都防护；通风；站上风方向；普通口罩不能防有机溶剂蒸气。</li></ul><div class="callout tone-tip"><div class="callout-title">《复习.doc》的六大题型</div><p>名词解释 12、填空 20、判断 40、单选 13、多选 19、简答 20，共 124 题。单选和多选原稿有 8 组重复，本页只保留一次：能成立为单选的留单选，多个正确项归入多选，因此单选是 13 题而不是原稿表面的 20 题。</p></div></div></details><details class="review-card editorial-card" id="editorial"><summary><span class="review-num">!</span><span class="review-heading"><span class="review-tag">校订记录</span><h3>原稿哪里有矛盾？本工具怎么处理？</h3></span><span class="chev" aria-hidden="true">+</span></summary><div class="review-body"><p class="review-lead">保留原题、校正明显笔误，也不把互相冲突的说法硬编成一个答案。</p><div class="editorial-body"><div class="editorial-item"><strong>范围与题量</strong><p>《复习.doc》原文共 132 个题目条目：解释 12、填空 20、判断 40、单选 20、不定项 20、叙述 20。单选与不定项有 8 组重复，且其中 7 个所谓“单选”按原解析本来就有多个正确项；本页合并重复项，把多正确项归入多选，保留 13 道单选、19 道多选，因此共 124 道可练习题。</p></div><div class="editorial-item"><strong>判断题第 2、3、6、10、14、22、25、27、30、32、37、39 题：原稿句意与 √/× 相反</strong><p>例如原稿第 2 题写“先起动再接触板件”（这是正确做法）却标 ×；第 14 题写“红外线烤灯比太阳光、日光灯和热空气更好”（这也是正确判断）却标 ×。这些题如果照原句让学生选，会把正确做法判错。本页保留原稿的 √/×，把题干还原成该符号对应的命题（多数改成反例），并标注“已校订表达”。其中第 2 题改为“先接触板件再起动”；第 14 题改为“太阳光、日光灯和热空气比红外线烤灯更适合”；第 39 题改为“用清水冲洗即可，不需再做防护”——都是错误说法，所以判 ×。</p></div><div class="editorial-item"><strong>单选/不定项：同一题干在 A、B 两部分重复</strong><p>原稿单选区的前 5 题及第 12、16、19 题，在不定项区又出现一次，共 8 组。其中第 1 题只有一个正确项 B，本页留在单选并删去多选区域的重复；其余 7 题的解析本身说“不定项选 A、C、D / A、B、C”等，本来就有多个正确项，硬放进“单选”会误导，因此并入多选。这样每个知识点只出现一次，选项不变。</p></div><div class="editorial-item"><strong>温度：≤ 60 ℃ 与 PPT 的 ≤ 50 ℃ 不一致</strong><p>《复习.doc》的填空题、单选题、判断题、多选题多处以 60 ℃ 为上限；《涂装基础复习（理解型）.pptx》第 7 页及多处备注写 ≤ 50 ℃。本页在 DOC 的题目中保留 60 ℃（这是该资料的答案），并在解析中提示 PPT 口径；复习时请向老师确认以哪一个为准。两份资料共同认同的是：距板件约 70 cm、温度有上限、不是越近越好。</p></div><div class="editorial-item"><strong>固化检查：“薄处”在原稿内部自相矛盾</strong><p>填空第 17 题的答案写“薄处”，但判断题第 12 题又把“检查薄处”判为 ×；PPT 第 13 页的判断题 12 讲解说薄处先干、厚处后干，判断固化要综合颜色与硬度，厚处需重点确认。本页把填空题第 17 题标为“存疑，不计分”，不把“薄处”作为正确标准；建议记“不能只看薄处，应综合颜色与硬度，重点确认较厚处”。</p></div><div class="editorial-item"><strong>羽状边砂纸：80→120→180→240 与 PPT 的“120#收尾”</strong><p>《复习.doc》在填空、单选、多选和叙述题中反复写完整顺序 80#→120#→180#→240#，并在叙述题中把 240# 放到更外侧区域；PPT 选择第 3 题及口诀说最后用 120#，备注又说收尾一般 120#～180#。本页按题目所在资料的口径保留答案；若老师只要求“当前收尾号”，请按老师最新口径。</p></div><div class="editorial-item"><strong>叙述题第 4 题的“连线”无法可靠还原</strong><p>原稿同题还写了四组连线：“除旧漆——打磨原子灰”“羽状边最后打磨砂纸——检查打磨后的缺陷”“打磨原子灰——除旧漆”“检查打磨后的缺陷——羽状边最后打磨砂纸”。这四组语义明显错配，原稿也没有给出连线答案，不能猜。本页只保留同题中可确认的“打磨完工依据”，并在题目提示中说明；不提供连线配对答案。请拿原卷向老师核对。</p></div><div class="editorial-item"><strong>叙述题按自评计分</strong><p>名词解释和简答题没有唯一字面写法。提交后系统显示参考答案，请自己点“我答对了”或“还没答对”；系统只记录你的自评，不做关键词硬判。</p></div></div></div></details>
+        <div id="reviewEmpty" class="no-results" hidden>没有匹配的专题。试试“固化剂”“砂纸”或“漆房”等更短的关键词。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>来源：复习.doc · 离线可用 · 不连接网络</p>
+      <p>答案与解析请以课堂最新口径为准；原稿差异见“校订说明”。</p>
+    </div>
+  </footer>
+
+  <script id="study-data" type="application/json">{"id":"doc","sourceFile":"复习.doc","eyebrow":"资料二 · 原稿题库","title":"涂装基础复习题","shortTitle":"复习.doc","tagline":"解释 · 填空 · 判断 · 单选 · 多选 · 叙述","description":"从《复习.doc》整理出 124 道可练题：重复的选择题只留一次，原稿中句意与√/×相反、彼此冲突的地方均已标出。","theme":"teal","notice":"这份原稿有明显校订需求：12 道判断题的句意与括号里的 √/× 相反；部分单选实际是多选；≤60℃ 与 PPT 的 ≤50℃ 不同；羽状边砂纸终点、以及“检查薄处”的说法也前后不一致。页面保留了原考点，但把矛盾单独标出，不把猜测当作确定答案。题目与答案来自《复习.doc》；解析中写“PPT 补充”的是跨资料说明，不是本题判分依据。","reviewSections":[{"id":"doc-01","tag":"总览","title":"涂装的对象、作用与两大类","lead":"先把“是什么、为什么涂、在哪涂”说清楚，后面的材料与工艺才有位置。","blocks":[{"type":"callout","tone":"tip","title":"这份讲义的来源","text":"《复习.doc》通篇是题目和答案，没有独立讲义正文。下面的专题以答案要点为主按主题归并；标注“PPT 补充”或“联系资料一”的内容是帮助理解的对照，不属于 DOC 原文。"},{"type":"callout","tone":"key","title":"汽车涂装的基本要素","text":"被涂物（车身板件）、涂料、涂装工艺与设备、涂装环境（作业条件）等要素的统称。"},{"type":"cards","items":[{"title":"保护作用","text":"防腐蚀、防锈、耐候，延长车身使用寿命。"},{"title":"装饰作用","text":"美观、色彩，提升外观质量。"},{"title":"标识与价值提升","text":"识别车辆，提高商品价值。"}]},{"type":"table","headers":["类型","定义","特点与内容"],"rows":[["制造涂装（原厂涂装）","新车制造过程中在工厂完成的原厂涂装。","含电泳底漆、中涂、底色漆、清漆等；工艺规范，自动化程度高。"],["修复涂装","对使用中损伤的漆面进行局部或整车修复。","需除旧漆、打磨羽状边、刮原子灰、施涂底漆及面漆；手工操作多、针对性强。"]]},{"type":"ul","items":["汽车涂装环境（作业条件）包括：温度、湿度、洁净度（防尘）、通风与气流组织、照明、气压（喷烤漆房微正压）等。","涂装不只靠“认真刻苦”：还要专业技能、标准流程、安全防护、材料配套与设备操作。","修复涂装的目标是颜色与光泽匹配；制造涂装是整车厂流水线上的多层配套涂装。"]}]},{"id":"doc-02","tag":"材料","title":"涂料四大组成：谁成膜、谁遮盖、谁挥发、谁改善","lead":"成膜物质主要是树脂；溶剂施工后挥发；助剂用量少但作用大。","blocks":[{"type":"table","headers":["组成","作用"],"rows":[["树脂（成膜物质）","形成连续涂膜；决定附着力、硬度、耐候性等基本性能；黏结颜料并附着于被涂物表面。"],["颜料（含体质颜料）","赋予颜色和遮盖力；体质颜料可增加厚度、改善打磨性。"],["溶剂（稀释剂）","溶解或稀释树脂，调节黏度和施工性能；施工后挥发掉，不构成涂膜。"],["助剂（添加剂）","用量很少但能显著改善涂料或涂膜性能，如固化、催干、流平、消泡、防沉、分散等。"]]},{"type":"callout","tone":"key","title":"三个定义要会背","text":"成膜物质：涂料中能形成连续涂膜的物质，主要是树脂，是涂料的基础。溶剂：溶解或稀释树脂、调节黏度和施工性能的挥发性液体，施工后挥发，不构成涂膜。助剂：用量少但显著改善涂料或涂膜性能的添加剂。"},{"type":"callout","tone":"tip","title":"配方思维","text":"四者各司其职：树脂成膜、颜料着色遮盖、溶剂调节黏度和施工性能、助剂改善涂料或涂膜性能。"}]},{"id":"doc-03","tag":"喷枪","title":"喷枪操作四项要求：数值要记全","lead":"枪距、枪速、角度、搭接四项都指向同一件事：让漆膜厚度均匀。","blocks":[{"type":"table","headers":["要求","具体做法"],"rows":[["枪距适当","一般保持 15～20 cm 左右。"],["枪速均匀","匀速一致，不要忽快忽慢。"],["走枪方向","枪身垂直于板件表面（板面），约 90°。"],["扇面搭接","搭接均匀，一般搭接 1/2～2/3。"]]},{"type":"callout","tone":"key","title":"四个关键词","text":"枪距 · 枪速 · 垂直 · 搭接。只写“四要”不写数值，填空题会丢分。"},{"type":"callout","tone":"tip","title":"联系资料一","text":"PPT 用距离、角度、速度、重叠量讲流挂与干喷。DOC 把“枪距 15～20 cm”和“搭接 1/2～2/3”具体化，两者可一起记。"}]},{"id":"doc-04","tag":"安全","title":"人体防护、危险源与呼吸/皮肤防护","lead":"眼睛、呼吸道、皮肤是三个关键易伤部位；有害溶剂蒸气、粉尘、漆雾和电气设备都不能忽略。","blocks":[{"type":"table","headers":["关键部位","主要危害","防护措施"],"rows":[["眼睛（眼部）","漆雾、溶剂等刺激。","戴护目镜或防护眼镜。"],["呼吸系统（呼吸道/肺部）","有机溶剂蒸气、漆雾、打磨粉尘。","防毒面具（活性炭滤毒罐）。"],["皮肤（手部等）","涂料、清洗溶剂脱脂、刺激、过敏或经皮吸收。","防溶剂手套（耐化学品手套）、防护服。"]]},{"type":"callout","tone":"key","title":"为什么要防护","text":"涂料和溶剂挥发的有毒有害蒸气被吸入，会损害呼吸系统甚至中毒；溶剂接触皮肤会脱脂、刺激、过敏或经皮吸收中毒。所以呼吸和皮肤防护必须做。"},{"type":"ul","items":["喷漆房内操作，操作人员应站在气流的上风方向；同时要注意通风。","普通口罩不能有效防护有机溶剂蒸气，应使用防毒面具（活性炭滤毒罐）。","皮肤接触溶剂后应用清水冲洗，但仍需做好防护（戴防溶剂手套等），不能只靠冲洗。","刮涂原子灰时：防毒面具、护目镜、防溶剂手套、防护服；必要时再加防护帽、防尘口罩。"]},{"type":"cards","items":[{"title":"火灾、爆炸","text":"易燃易爆溶剂、涂料存放与使用不当。"},{"title":"中毒与呼吸道伤害","text":"有毒有害溶剂挥发。"},{"title":"粉尘与漆雾","text":"打磨粉尘、漆雾造成职业健康危害。"},{"title":"电气与机械","text":"用电设备、烤灯、打磨机、举升设备等。"}]},{"type":"callout","tone":"tip","title":"还有两类环境隐患","text":"滑倒、绊倒；通风不良。回答“车间有哪些安全隐患”时，不要只写火灾和中毒。"}]},{"id":"doc-05","tag":"底材与底漆","title":"裸金属、环氧底漆与刮原子灰前的表面","lead":"表面处理做到“净、干、无油”，环氧底漆做到“薄、全、固化”。","blocks":[{"type":"steps","items":["裸金属表面先吹尘、除油，去除油污和粉尘。","施涂环氧底漆：薄涂、不漏涂，避免流挂。","环氧底漆必须完全固化后，才能进行下一道工序。","固化后可用菜瓜布处理去光。PPT 补充：拉毛可增强层间附着力。"]},{"type":"callout","tone":"warn","title":"用溶剂擦过，不等于马上能刮","text":"若被涂表面有油污，用溶剂擦拭后必须等溶剂挥发、表面干透后再刮涂原子灰；不能擦完立即刮。残留溶剂或水分会在原子灰下形成气泡或龟裂。"},{"type":"table","headers":["刮涂原子灰前","要求"],"rows":[["干","表面必须干透，无水分、无残留溶剂。"],["净","除油、吹尘、清洁，无油污、无粉尘。"],["裸金属","先施涂环氧底漆并固化。"]]}]},{"id":"doc-06","tag":"打磨","title":"砂纸、羽状边、碳粉指示层与完工标准","lead":"由粗到细、逐级打磨；磨到裸金属边缘即止；羽状边要平顺无台阶。","blocks":[{"type":"table","headers":["砂纸形状/材料","用途"],"rows":[["矩形砂纸","多用于手工打磨。"],["圆盘形砂纸","用于机械（打磨机）打磨。"],["砂带","主要用于机械打磨。"],["砂纸、精磨砂棉、菜瓜布、砂带","均可在汽车涂装打磨中使用（按工序选择）。"]]},{"type":"callout","tone":"key","title":"目数方向","text":"砂纸数码越大，磨料越细：80# 粗，240# 细，600# 更细。跳号使用容易留下砂纸痕迹；应由粗砂纸到细砂纸逐级打磨，让粗痕逐级消除。"},{"type":"table","headers":["砂纸型号","原稿给出的使用位置"],"rows":[["80#","打磨原子灰中间凸起处。"],["120#","打磨羽状边外 10 mm 处。"],["180#","打磨羽状边再出外 20 mm 处。"],["240#","打磨羽状边又再出外 20 mm 处。"]]},{"type":"callout","tone":"key","title":"羽状边","text":"目的：使新旧漆层之间平顺过渡，避免出现台阶。顺序：由粗到细逐级打磨，常用 80# → 120# → 180# → 240#。不要磨穿；磨穿会破坏防腐层、扩大损伤；该磨到裸金属边缘即止。"},{"type":"table","headers":["碳粉指示层","要点"],"rows":[["作用","检验打磨后的缺陷、指示高点、检查旧漆残留。"],["用法","打磨前/打磨过程中施涂；打磨后观察残留。"],["不是","不是“更换砂纸时才用”。"]]},{"type":"callout","tone":"tip","title":"磨穿 / 磨不透","text":"磨穿：打磨过度，把涂层或原子灰层磨透露出底材/裸金属，甚至损伤板件。磨不透：打磨不足，旧漆层或缺陷未被磨除，表面未达到要求。"}]},{"id":"doc-07","tag":"原子灰","title":"原子灰：配比、搅拌、分道与固化","lead":"材料、表面、层厚、干燥四个环节，任何一个没控制住都可能起泡、开裂或不干。","blocks":[{"type":"cards","items":[{"title":"组成","text":"原子灰由基料和固化剂两部分组成，使用时按比例混合。"},{"title":"取用与搅拌","text":"基料和固化剂取用前都应充分搅拌、拌和均匀；基料静置后颜料会沉降。"},{"title":"看颜色","text":"基料与固化剂采用不同颜色相区别；混合后颜色一致，可辅助判断混合比例与搅拌是否到位。"},{"title":"封盖","text":"原子灰罐每次用后必须盖好，以防溶剂蒸发；敞口会结皮、比例失调。"}]},{"type":"table","headers":["固化剂用量","干燥结果"],"rows":[["过多","干燥后易开裂。"],["过少","难以固化干燥。"],["容许范围","有一定范围，可随气温变化调整，但不能随意加入。"]]},{"type":"ul","items":["刮涂前表面必须干透，并做到除油、吹尘、清洁。","每道都要充分干燥后再刮下一道；第一道也不能省。","每道一两个来回刮平，手法要快、要稳，不可来回拖拉。","控制层厚，多层薄刮；一次过厚容易收缩开裂。","混合后应在规定时间内用完，超过适用期后不得继续使用。"]},{"type":"callout","tone":"warn","title":"“检查薄处”是原稿的自相矛盾点","text":"本资料的填空题把“薄处”写成答案，但同一资料的判断题又把“应检查薄处”判为错误；PPT 还说明薄处先干、厚处后干，应综合颜色与硬度，厚处需重点确认。本页不把“薄处”当作确定答案，填空题第 17 题已标为存疑、不计对错。"}]},{"id":"doc-08","tag":"烘烤与漆房","title":"红外线烤灯、喷烤漆房、气流与通风","lead":"加热固化用红外线；漆房气流自上而下、约 3 m/s；内部微正压；由边小门进出。","blocks":[{"type":"table","headers":["项目","《复习.doc》口径","要点/原因"],"rows":[["固化方式","红外线烤灯的效果优于太阳光、日光灯和热空气。","红外线烤灯更可靠。"],["烤灯距离","距板件约 70 cm。","不是越近越好。"],["板件温度","不宜超过 60 ℃。","注意：PPT 写 ≤ 50 ℃，两份资料不一致。"],["喷烤漆房功能","喷漆 + 烤漆两种功能结合。","汽整实训中心和多数修理厂使用喷烤漆房。"],["内部气压","微正压（正压）。","防止外部灰尘进入，保持漆面清洁。"],["气流方向","自上而下（垂直向下）。","压住漆雾，避免漆雾进入呼吸区域、减少回落污染。"],["气流速度","约 3 米/秒。","配合通风与气流组织。"],["人员进出","由边小门进出。","减少气流扰动和灰尘带入。"]]},{"type":"callout","tone":"key","title":"通风与气流组织为什么重要","text":"及时排除有毒有害溶剂蒸气和漆雾；保证操作人员呼吸区域空气清洁；防止漆雾扩散、粉尘污染涂面；气流自上而下、约 3 m/s，配合微正压保证涂装质量与安全。"},{"type":"callout","tone":"warn","title":"压强不要答反","text":"喷漆房内是微正压，用来防止外部灰尘进入；负压用于排风除尘系统。"}]},{"id":"doc-09","tag":"总表","title":"数字、顺序与“完工放行”清单","lead":"把散落在题目里的数字和标准集中看一遍，再用清单检查自己是否真的会做。","blocks":[{"type":"table","headers":["项目","记法"],"rows":[["喷枪枪距","15～20 cm。"],["扇面搭接","1/2～2/3。"],["红外烤灯距板件","约 70 cm。"],["板件温度（DOC）","不宜超过 60 ℃（PPT 写 ≤ 50 ℃）。"],["喷漆房气流","自上而下，约 3 m/s。"],["喷漆房气压","微正压（正压）。"],["羽状边砂纸顺序","80# → 120# → 180# → 240#。"],["刮涂原子灰","一两个来回；快、稳；不可来回拖拉。"]]},{"type":"ul","items":["打磨完工：羽状边平顺、无台阶；表面无旧漆、无缺陷；清洁、干透；达到规定砂纸型号与粗糙度。","裸金属：吹尘、除油 → 环氧底漆薄涂不漏涂 → 完全固化 → 菜瓜布处理去光。","涂装前表面：干透、除油、吹尘、清洁，无油污/粉尘/水分。","安全底线：呼吸、眼睛、皮肤三处都防护；通风；站上风方向；普通口罩不能防有机溶剂蒸气。"]},{"type":"callout","tone":"tip","title":"《复习.doc》的六大题型","text":"名词解释 12、填空 20、判断 40、单选 13、多选 19、简答 20，共 124 题。单选和多选原稿有 8 组重复，本页只保留一次：能成立为单选的留单选，多个正确项归入多选，因此单选是 13 题而不是原稿表面的 20 题。"}]}],"editorial":[{"title":"范围与题量","text":"《复习.doc》原文共 132 个题目条目：解释 12、填空 20、判断 40、单选 20、不定项 20、叙述 20。单选与不定项有 8 组重复，且其中 7 个所谓“单选”按原解析本来就有多个正确项；本页合并重复项，把多正确项归入多选，保留 13 道单选、19 道多选，因此共 124 道可练习题。"},{"title":"判断题第 2、3、6、10、14、22、25、27、30、32、37、39 题：原稿句意与 √/× 相反","text":"例如原稿第 2 题写“先起动再接触板件”（这是正确做法）却标 ×；第 14 题写“红外线烤灯比太阳光、日光灯和热空气更好”（这也是正确判断）却标 ×。这些题如果照原句让学生选，会把正确做法判错。本页保留原稿的 √/×，把题干还原成该符号对应的命题（多数改成反例），并标注“已校订表达”。其中第 2 题改为“先接触板件再起动”；第 14 题改为“太阳光、日光灯和热空气比红外线烤灯更适合”；第 39 题改为“用清水冲洗即可，不需再做防护”——都是错误说法，所以判 ×。"},{"title":"单选/不定项：同一题干在 A、B 两部分重复","text":"原稿单选区的前 5 题及第 12、16、19 题，在不定项区又出现一次，共 8 组。其中第 1 题只有一个正确项 B，本页留在单选并删去多选区域的重复；其余 7 题的解析本身说“不定项选 A、C、D / A、B、C”等，本来就有多个正确项，硬放进“单选”会误导，因此并入多选。这样每个知识点只出现一次，选项不变。"},{"title":"温度：≤ 60 ℃ 与 PPT 的 ≤ 50 ℃ 不一致","text":"《复习.doc》的填空题、单选题、判断题、多选题多处以 60 ℃ 为上限；《涂装基础复习（理解型）.pptx》第 7 页及多处备注写 ≤ 50 ℃。本页在 DOC 的题目中保留 60 ℃（这是该资料的答案），并在解析中提示 PPT 口径；复习时请向老师确认以哪一个为准。两份资料共同认同的是：距板件约 70 cm、温度有上限、不是越近越好。"},{"title":"固化检查：“薄处”在原稿内部自相矛盾","text":"填空第 17 题的答案写“薄处”，但判断题第 12 题又把“检查薄处”判为 ×；PPT 第 13 页的判断题 12 讲解说薄处先干、厚处后干，判断固化要综合颜色与硬度，厚处需重点确认。本页把填空题第 17 题标为“存疑，不计分”，不把“薄处”作为正确标准；建议记“不能只看薄处，应综合颜色与硬度，重点确认较厚处”。"},{"title":"羽状边砂纸：80→120→180→240 与 PPT 的“120#收尾”","text":"《复习.doc》在填空、单选、多选和叙述题中反复写完整顺序 80#→120#→180#→240#，并在叙述题中把 240# 放到更外侧区域；PPT 选择第 3 题及口诀说最后用 120#，备注又说收尾一般 120#～180#。本页按题目所在资料的口径保留答案；若老师只要求“当前收尾号”，请按老师最新口径。"},{"title":"叙述题第 4 题的“连线”无法可靠还原","text":"原稿同题还写了四组连线：“除旧漆——打磨原子灰”“羽状边最后打磨砂纸——检查打磨后的缺陷”“打磨原子灰——除旧漆”“检查打磨后的缺陷——羽状边最后打磨砂纸”。这四组语义明显错配，原稿也没有给出连线答案，不能猜。本页只保留同题中可确认的“打磨完工依据”，并在题目提示中说明；不提供连线配对答案。请拿原卷向老师核对。"},{"title":"叙述题按自评计分","text":"名词解释和简答题没有唯一字面写法。提交后系统显示参考答案，请自己点“我答对了”或“还没答对”；系统只记录你的自评，不做关键词硬判。"}],"questions":[{"id":"doc-t01","type":"term","source":"解释 1","prompt":"解释：汽车涂装的基本要素。","reference":["被涂物（车身板件）、涂料、涂装工艺与设备、涂装环境（作业条件）等要素的统称。"],"explain":"四个要素：被涂物、涂料、工艺与设备、环境；不要只答“涂料和喷枪”。"},{"id":"doc-t02","type":"term","source":"解释 2","prompt":"解释：汽车涂装的作用。","reference":["保护作用：防腐蚀、防锈、耐候。","装饰作用：美观、色彩。","标识与价值提升作用：识别车辆、提高商品价值。"],"explain":"三点：保护、装饰、标识与价值提升。"},{"id":"doc-t03","type":"term","source":"解释 3","prompt":"解释：涂料的四大组成部分。","reference":["树脂（成膜物质）、颜料（含体质颜料）、溶剂（稀释剂）、助剂（添加剂）。"],"explain":"树脂 + 颜料 + 溶剂 + 助剂；顺序不必死背，四项要齐。"},{"id":"doc-t04","type":"term","source":"解释 4","prompt":"解释：喷枪操作的四项要求。","reference":["枪距适当（约 15～20 cm）；枪速均匀；走枪方向与板件垂直（枪身垂直于板面）；喷涂扇面搭接均匀（约 1/2～2/3 搭接）。"],"explain":"四要求：枪距、枪速、垂直、搭接；最好把两个数值也写上。"},{"id":"doc-t05","type":"term","source":"解释 5","prompt":"解释：涂装作业中人体 3 个关键易受伤害部位。","reference":["眼睛（眼部）、呼吸系统（呼吸道/肺部）、皮肤（手部等皮肤）。"],"explain":"眼、呼吸道、皮肤；不要把脚算进“三处关键部位”。"},{"id":"doc-t06","type":"term","source":"解释 6","prompt":"解释：制造涂装与修复涂装。","reference":["制造涂装：新车制造过程中在工厂完成的原厂涂装，含电泳底漆、中涂、底色漆、清漆等。","修复涂装：对使用中损伤的漆面进行局部或整车修复的涂装作业。"],"explain":"一个在原厂流水线，一个在售后修复；不要只写“新漆/旧漆”。"},{"id":"doc-t07","type":"term","source":"解释 7","prompt":"解释：成膜物质。","reference":["涂料中能形成连续涂膜的物质（主要是树脂），是涂料的基础，决定涂膜的基本性能（附着力、硬度、耐候性等），把颜料黏结在一起并附着于被涂物表面。"],"explain":"关键词：形成连续涂膜、主要是树脂、决定基本性能、黏结颜料并附着。"},{"id":"doc-t08","type":"term","source":"解释 8","prompt":"解释：溶剂。","reference":["涂料中用于溶解或稀释树脂、调节涂料黏度和施工性能的挥发性液体，施工后挥发掉，不构成涂膜。"],"explain":"关键词：溶解/稀释树脂、调黏度与施工、施工后挥发、不构成涂膜。"},{"id":"doc-t09","type":"term","source":"解释 9","prompt":"解释：助剂。","reference":["涂料中用量很少但能显著改善涂料或涂膜性能的添加剂，常见有固化剂、催干剂、流平剂、消泡剂、防沉剂、分散剂等。"],"explain":"答出“用量少、作用显著、改善性能”，再举两三种例子即可。"},{"id":"doc-t10","type":"term","source":"解释 10","prompt":"解释：喷枪操作四项要求的具体内容。","reference":["枪距保持在 15～20 cm 左右；枪速均匀一致；枪身垂直于板件表面走枪；扇面搭接均匀，一般搭接 1/2～2/3。"],"explain":"这题与解释第 4 题内容重复；可作为第二次闭卷复述，检查数值是否记住。"},{"id":"doc-t11","type":"term","source":"解释 11","prompt":"解释：为什么必须重视呼吸防护和皮肤防护？","reference":["涂料和溶剂挥发产生有毒有害蒸气，吸入会损害呼吸系统甚至中毒；溶剂接触皮肤会引起脱脂、刺激、过敏或经皮吸收中毒，因此必须做好呼吸和皮肤防护。"],"explain":"分别说吸入和接触两条途径，再落到防护结论。"},{"id":"doc-t12","type":"term","source":"解释 12","prompt":"解释：汽车涂装环境（作业条件）包括哪些方面？","reference":["温度、湿度、洁净度（防尘）、通风与气流组织、照明、气压（喷烤漆房微正压）等。"],"explain":"至少答出温度、湿度、洁净度、通风、照明、气压六类。"},{"id":"doc-f01","type":"fill","source":"填空 1","prompt":"汽车涂装有{0}及修复涂装两种。","blanks":[{"display":"制造涂装（原厂涂装）","accept":["制造涂装","原厂涂装","制造涂装（原厂涂装）","原厂涂装（制造涂装）"]}],"explain":"制造涂装是原厂涂装，另一种是修复涂装。"},{"id":"doc-f02","type":"fill","source":"填空 2","prompt":"汽车制造涂装通常包括{0}、{1}、{2}和{3}等涂层。","blanks":[{"display":"电泳底漆","accept":["电泳底漆","电泳漆"]},{"display":"中涂底漆","accept":["中涂底漆","中涂"]},{"display":"底色漆","accept":["底色漆","色漆"]},{"display":"清漆","accept":["清漆"]}],"explain":"原厂制造涂装是多层配套结构，不只喷一道面漆。"},{"id":"doc-f03","type":"fill","source":"填空 3","prompt":"涂料由{0}、{1}、{2}和{3}四部分组成。","blanks":[{"display":"树脂","accept":["树脂"]},{"display":"颜料","accept":["颜料"]},{"display":"溶剂","accept":["溶剂","稀释剂"]},{"display":"助剂","accept":["助剂","添加剂"]}],"explain":"四组成：树脂、颜料、溶剂、助剂。"},{"id":"doc-f04","type":"fill","source":"填空 4","prompt":"喷枪操作时，枪距一般保持在{0} cm 左右。","blanks":[{"display":"15～20","accept":["15～20","15-20","15~20","15到20","15至20","15—20","15–20","15～20cm","15-20cm","15~20cm","15～20厘米","15-20厘米"]}],"explain":"枪距 15～20 cm 左右。PPT 补充：太近易流挂，太远易干喷。"},{"id":"doc-f05","type":"fill","source":"填空 5","prompt":"红外线烤灯烘烤原子灰，应距板件{0} cm 左右，板件温度不能超过{1}。","blanks":[{"display":"70","accept":["70","70cm","70厘米"]},{"display":"60℃","accept":["60","60℃","60°C","60°c","60度","60摄氏度"]}],"explain":"按《复习.doc》口径：距离约 70 cm，温度不超过 60 ℃。注意 PPT 写 ≤ 50 ℃，两份资料不一致。"},{"id":"doc-f06","type":"fill","source":"填空 6","prompt":"在喷漆房内操作喷漆时，循环气流应{0}，气流速度约{1}。","blanks":[{"display":"自上而下（垂直向下）","accept":["自上而下","垂直向下","从上到下","从上往下","自上向下","垂直往下"]},{"display":"3 米/秒","accept":["3米/秒","3m/s","3m每秒","3米每秒","3米/s","3m每秒","3米/s"]}],"explain":"气流自上而下，约 3 m/s，以抑制漆雾上扬、保护操作者。"},{"id":"doc-f07","type":"fill","source":"填空 7","prompt":"汽整实训中心和多数修理厂喷漆使用的是{0}两种功能结合的工作间（喷烤漆房）。","blanks":[{"display":"喷漆与烤漆","accept":["喷漆与烤漆","喷漆和烤漆","喷漆烤漆","喷漆加烤漆","喷漆、烤漆","喷漆＋烤漆","喷漆+烤漆"]}],"explain":"喷烤漆房把喷漆与烤漆两种功能放在同一工作间。"},{"id":"doc-f08","type":"fill","source":"填空 8","prompt":"原子灰混合时，固化剂{0}，干燥后会开裂；固化剂{1}，则难以固化干燥。","blanks":[{"display":"过多","accept":["过多","太多","过量","加多","多了"]},{"display":"过少","accept":["过少","太少","不足","加少","少了"]}],"explain":"过多 → 干燥后开裂；过少 → 难以固化干燥。"},{"id":"doc-f09","type":"fill","source":"填空 9","prompt":"砂纸的形状有{0}和{1}两种，前者多用于手工打磨，后者则用于机械（打磨机）打磨。","blanks":[{"display":"矩形","accept":["矩形","长方形","矩型"]},{"display":"圆盘形","accept":["圆盘形","圆盘","圆形","圆型"]}],"explain":"矩形用于手工打磨；圆盘形装在打磨机上用于机械打磨。"},{"id":"doc-f10","type":"fill","source":"填空 10","prompt":"喷、烤漆房操作时内部气压须为{0}，操作人员进出须由{1}进出。","blanks":[{"display":"微正压（正压）","accept":["微正压","正压","正数","微正压（正压）"]},{"display":"边小门","accept":["边小门","小门","边门","侧门","边小门进出"]}],"explain":"内部正压防止外部灰尘进入；边小门可减少气流扰动和灰尘带入。"},{"id":"doc-f11","type":"fill","source":"填空 11","prompt":"原子灰由{0}和{1}两部分组成，使用时按比例混合。","blanks":[{"display":"基料","accept":["基料","主体","基质"]},{"display":"固化剂","accept":["固化剂","硬化剂"]}],"explain":"原子灰由基料和固化剂两部分组成；取用前都要充分搅拌。"},{"id":"doc-f12","type":"fill","source":"填空 12","prompt":"打磨羽状边时应由粗砂纸到细砂纸逐级打磨，常用的砂纸型号顺序为{0}、{1}、{2}、{3}。","blanks":[{"display":"80#","accept":["80","80#","80号","80目"]},{"display":"120#","accept":["120","120#","120号","120目"]},{"display":"180#","accept":["180","180#","180号","180目"]},{"display":"240#","accept":["240","240#","240号","240目"]}],"explain":"按《复习.doc》顺序：80# → 120# → 180# → 240#。注意 PPT 对“收尾用几号”的表述不同。"},{"id":"doc-f13","type":"fill","source":"填空 13","prompt":"施涂环氧底漆前，裸金属表面必须先进行{0}和{1}处理。","blanks":[{"display":"吹尘","accept":["吹尘","吹尘处理","除尘","吹净粉尘"]},{"display":"除油","accept":["除油","去油","脱脂"]}],"explain":"先吹尘、除油，再施涂环氧底漆；薄涂、不漏涂。"},{"id":"doc-f14","type":"fill","source":"填空 14","prompt":"碳粉指示层的作用是{0}打磨后的缺陷。","blanks":[{"display":"检验（检查）","accept":["检验","检查","检验（检查）","检测","检验打磨后的缺陷","检查打磨后的缺陷"]}],"explain":"碳粉指示层用于检验/检查打磨后的缺陷，也用于指示高点和检查旧漆残留。"},{"id":"doc-f15","type":"fill","source":"填空 15","prompt":"刮涂原子灰应在{0}中刮平，手法要{1}，不可来回拖拉。","blanks":[{"display":"一两个来回","accept":["一两个来回","1到2个来回","1-2个来回","1～2个来回","1~2个来回","一两次来回","一到两个来回","一、两个来回"]},{"display":"快、稳","accept":["快要稳","又快又稳","快而稳","快、稳","稳而快","要快要稳","快和稳","快且稳","快稳"]}],"explain":"一两个来回刮平；手法快、稳，不可来回拖拉。"},{"id":"doc-f16","type":"fill","source":"填空 16","prompt":"原子灰罐每次用后必须盖好，以防{0}蒸发。","blanks":[{"display":"溶剂","accept":["溶剂","溶剂蒸发","溶剂挥发"]}],"explain":"敞口会让溶剂蒸发、表面结皮、比例失调。"},{"id":"doc-f17","type":"fill","source":"填空 17","disputed":true,"prompt":"判断原子灰是否固化应检查原子灰的{0}处。","blanks":[{"display":"原稿写：薄处（不计分）","accept":["薄","薄处"]}],"explain":"存疑，不计对错。原稿填空答案写“薄处”，但同一资料判断题第 12 题又把“检查薄处”判为错误；PPT 说明应综合颜色与硬度，薄处先干、厚处后干，厚处需重点确认。建议记：不能只看薄处，综合颜色与硬度，重点确认较厚处。"},{"id":"doc-f18","type":"fill","source":"填空 18","prompt":"涂料加热固化时，{0}烤灯的效果优于太阳光、日光灯和热空气。","blanks":[{"display":"红外线","accept":["红外线","红外","红外线烤灯","红外烤灯"]}],"explain":"按《复习.doc》，红外线烤灯更优。PPT 补充：加热均匀、穿透力强、固化快、可控性好。"},{"id":"doc-f19","type":"fill","source":"填空 19","prompt":"原子灰基料和固化剂采用不同的{0}相区别，通过混合后的颜色判断混合比。","blanks":[{"display":"颜色","accept":["颜色","色泽"]}],"explain":"不同颜色便于区分；混合均匀后颜色一致，可辅助判断比例。颜色是快检，不能代替严格称量。"},{"id":"doc-f20","type":"fill","source":"填空 20","prompt":"喷漆房内气流方向应{0}，以保证漆雾不扩散到操作人员呼吸区域。","blanks":[{"display":"自上而下","accept":["自上而下","垂直向下","从上到下","从上往下","自上向下","垂直往下"]}],"explain":"气流自上而下，速度约 3 m/s。"},{"id":"doc-j01","type":"judge","source":"判断 1","prompt":"新车制造中的电泳漆，即抗腐蚀涂层，能涂装在车身所有部位。","answer":true,"explain":"电泳漆泳透力强，能覆盖车身内腔、缝隙和各部位。"},{"id":"doc-j02","type":"judge","source":"判断 2","edited":true,"prompt":"打磨机可以先接触板件，再起动。","answer":false,"explain":"正确顺序：先调整转速 → 先起动 → 再接触板件。先接触后起动会产生起动冲击，损伤板件。"},{"id":"doc-j03","type":"judge","source":"判断 3","edited":true,"prompt":"打磨时把板件磨穿更好，修复更彻底。","answer":false,"explain":"磨穿会破坏防腐层、扩大损伤。应磨到裸金属边缘即止，并做羽状边过渡。"},{"id":"doc-j04","type":"judge","source":"判断 4","prompt":"处理板件的裸金属，先吹尘及除油、施涂环氧底漆，应薄涂及不漏涂。","answer":true,"explain":"薄涂、不漏涂。PPT 补充：环氧底漆是防腐封闭层，薄涂可防流挂、不漏涂才能保持完整。"},{"id":"doc-j05","type":"judge","source":"判断 5","prompt":"羽状边的处理应用 80# 砂纸打磨后，再用 120#、180#、240# 砂纸打磨。","answer":true,"explain":"《复习.doc》的常用顺序是 80# → 120# → 180# → 240#，由粗到细逐级过渡。注意 PPT 对收尾号的说法不同。"},{"id":"doc-j06","type":"judge","source":"判断 6","edited":true,"prompt":"碳粉指示层应在更换砂纸时使用。","answer":false,"explain":"碳粉指示层用于打磨前/打磨过程中检验缺陷、指示高点、检查旧漆残留，不是换砂纸时才用。"},{"id":"doc-j07","type":"judge","source":"判断 7","prompt":"裸金属施涂的环氧底漆固化后，用菜瓜布处理（打磨去光）。","answer":true,"explain":"PPT 补充：菜瓜布拉毛可增强层间附着力，同时避免过度打磨破坏防腐层。"},{"id":"doc-j08","type":"judge","source":"判断 8","prompt":"原子灰基料及固化剂取用时应充分搅拌，并拌和均匀。","answer":true,"explain":"基料静置后颜料会沉降；要充分搅拌，固化剂也要拌和均匀。"},{"id":"doc-j09","type":"judge","source":"判断 9","prompt":"刮涂原子灰前，被涂装表面必须干透，以防产生气泡或龟裂。","answer":true,"explain":"残留溶剂或水分会在原子灰下形成气泡、龟裂。"},{"id":"doc-j10","type":"judge","source":"判断 10","edited":true,"prompt":"多层刮涂时，第一道不须充分干燥就可刮下一道。","answer":false,"explain":"每一道都要充分干燥。第一道没干就刮第二道，溶剂被封在内部，后面容易收缩开裂。"},{"id":"doc-j11","type":"judge","source":"判断 11","prompt":"刮涂原子灰应在一两个来回中刮平，手法要快要稳，不可来回拖拉。","answer":true,"explain":"来回拖拉会带入空气、产生刮痕、破坏平整度。"},{"id":"doc-j12","type":"judge","source":"判断 12","prompt":"判断原子灰是否固化应检查原子灰的薄处。","answer":false,"explain":"不能只看薄处。PPT 补充：薄处先干、厚处后干；应综合颜色与硬度，厚处需重点确认。"},{"id":"doc-j13","type":"judge","source":"判断 13","prompt":"原子灰罐每次用后必须盖好，以防溶剂蒸发。","answer":true,"explain":"敞口会导致溶剂挥发、表面结皮、比例失调。"},{"id":"doc-j14","type":"judge","source":"判断 14","edited":true,"prompt":"太阳光、日光灯和热空气加热固化原子灰，比红外线烤灯更适合。","answer":false,"explain":"按《复习.doc》，红外线烤灯优于太阳光、日光灯和热空气。PPT 补充：加热均匀、穿透力强、固化快、可控性好。"},{"id":"doc-j15","type":"judge","source":"判断 15","prompt":"原子灰基料和固化剂采用不同的颜色相区别，通过混合后的颜色来判断混合比。","answer":true,"explain":"混合均匀后颜色一致，可辅助判断比例。PPT 补充：颜色判断是现场快检，不能代替严格配比称量。"},{"id":"doc-j16","type":"judge","source":"判断 16","prompt":"原子灰基料与固化剂拌和时，固化剂的容许量有一定范围，可以随气温变化调整。","answer":true,"explain":"可以在容许范围内随气温调整。PPT 补充：气温高略减、气温低略增，但不能超出范围。"},{"id":"doc-j17","type":"judge","source":"判断 17","prompt":"打磨机使用前应检查砂纸是否安装牢固；打磨时应戴防尘口罩和护目镜。","answer":true,"explain":"使用前检查砂纸安装牢固、设备完好；还要调好转速，先起动再接触板件。"},{"id":"doc-j18","type":"judge","source":"判断 18","prompt":"喷漆房内操作时，操作人员应站在气流的上风方向。","answer":true,"explain":"同时要保证通风，避免吸入漆雾和溶剂蒸气。"},{"id":"doc-j19","type":"judge","source":"判断 19","prompt":"环氧底漆施涂后必须完全固化，才能进行下一道工序。","answer":true,"explain":"完全固化后再进行下一道；固化后可用菜瓜布处理去光。"},{"id":"doc-j20","type":"judge","source":"判断 20","prompt":"原子灰刮涂前，如果表面有油污，可以用溶剂擦拭后立即刮涂。","answer":false,"explain":"用溶剂擦拭后要等溶剂挥发、表面干透后再刮涂；不能立即刮。"},{"id":"doc-j21","type":"judge","source":"判断 21","prompt":"羽状边打磨的目的是使新旧漆层之间平顺过渡，避免出现台阶。","answer":true,"explain":"羽状边的核心要求是平顺过渡、没有台阶。"},{"id":"doc-j22","type":"judge","source":"判断 22","edited":true,"prompt":"打磨原子灰中间凸起处，应选用较细的砂纸，而不是较粗的 80# 砂纸。","answer":false,"explain":"中间凸起处用较粗的 80# 砂纸消除高点；然后按区域逐级细化。"},{"id":"doc-j23","type":"judge","source":"判断 23","prompt":"喷枪走枪时，枪身应垂直于板件表面，保持匀速移动。","answer":true,"explain":"枪身约 90° 垂直板面，枪速均匀一致。"},{"id":"doc-j24","type":"judge","source":"判断 24","prompt":"涂料配套使用是指底漆、中涂、底色漆、清漆之间应相互匹配。","answer":true,"explain":"涂料应配套使用。PPT 补充：底漆、中涂、面漆、清漆应同体系，否则容易有层间附着力问题。"},{"id":"doc-j25","type":"judge","source":"判断 25","edited":true,"prompt":"塑料件不能进行涂装，也不需要专用塑料底漆或附着力促进剂。","answer":false,"explain":"塑料件可以进行涂装，但需适当的表面处理并使用配套涂料。PPT 补充：常用专用塑料底漆或附着力促进剂。"},{"id":"doc-j26","type":"judge","source":"判断 26","prompt":"素色漆较金属漆更易修复。","answer":true,"explain":"素色漆较金属漆更易修复。PPT 补充：素色漆没有金属/珍珠的定向排列问题。"},{"id":"doc-j27","type":"judge","source":"判断 27","edited":true,"prompt":"喷漆房内应保持负压，以防止外部灰尘进入。","answer":false,"explain":"喷漆房内应为微正压（正压），防止外部灰尘进入；负压用于排风除尘系统。"},{"id":"doc-j28","type":"judge","source":"判断 28","prompt":"原子灰固化剂过多会导致干燥后开裂，过少则难以固化干燥。","answer":true,"explain":"过多 → 干燥后开裂；过少 → 难以固化干燥。"},{"id":"doc-j29","type":"judge","source":"判断 29","prompt":"打磨后的表面应用吹尘枪吹净粉尘，再进行下一道工序。","answer":true,"explain":"打磨后表面应清洁、干透，达到要求后再进入下一道工序。"},{"id":"doc-j30","type":"judge","source":"判断 30","edited":true,"prompt":"普通口罩就能有效防护有机溶剂蒸气，不必使用防毒面具。","answer":false,"explain":"普通口罩不能有效防护有机溶剂蒸气；应使用防毒面具（活性炭滤毒罐）。PPT 另提到可用供气面罩。"},{"id":"doc-j31","type":"judge","source":"判断 31","prompt":"红外线烤灯烘烤原子灰时，板件温度不宜超过 60℃。","answer":true,"explain":"按《复习.doc》口径为 60℃。注意 PPT 写 ≤ 50℃；两份资料不一致，考试前请向老师确认。"},{"id":"doc-j32","type":"judge","source":"判断 32","edited":true,"prompt":"砂带主要用于手工打磨，矩形砂纸主要用于机械打磨。","answer":false,"explain":"《复习.doc》说砂带主要用于机械打磨、矩形砂纸主要用于手工打磨；PPT 说圆盘形砂纸用于机械打磨。"},{"id":"doc-j33","type":"judge","source":"判断 33","prompt":"刮涂原子灰时，第一道刮涂后须充分干燥才能刮涂第二道。","answer":true,"explain":"每一道都要干透；第一道未干就刮第二道，溶剂被封在里面，容易开裂。"},{"id":"doc-j34","type":"judge","source":"判断 34","prompt":"碳粉指示层应在打磨前施涂，用于指示需要打磨的区域、检验打磨缺陷。","answer":true,"explain":"打磨前/过程中施涂；打磨后看残留。PPT 补充：必要时再施涂，直至缺陷被识别或去除。"},{"id":"doc-j35","type":"judge","source":"判断 35","prompt":"喷漆房内气流速度约为 3 米/秒，气流方向自上而下。","answer":true,"explain":"循环气流自上而下，约 3 m/s；内部为微正压。"},{"id":"doc-j36","type":"judge","source":"判断 36","prompt":"原子灰混合后应在规定时间内用完，超过适用期后不得继续使用。","answer":true,"explain":"超过适用期后不得继续使用，否则固化质量不能保证。"},{"id":"doc-j37","type":"judge","source":"判断 37","edited":true,"prompt":"打磨羽状边时可以跳号，不必由粗砂纸到细砂纸逐级打磨。","answer":false,"explain":"应由粗到细逐级打磨；跳号容易留下砂纸痕。"},{"id":"doc-j38","type":"judge","source":"判断 38","prompt":"施涂环氧底漆应薄涂不漏涂，避免流挂。","answer":true,"explain":"施涂时应薄涂、不漏涂并避免流挂；底漆必须完全固化后再进入下一道。"},{"id":"doc-j39","type":"judge","source":"判断 39","edited":true,"prompt":"皮肤接触溶剂后，用清水冲洗即可，不需要再做皮肤防护。","answer":false,"explain":"应立即用清水冲洗，但仍需做好皮肤防护（戴防溶剂手套、穿防护服等），不能只靠冲洗。"},{"id":"doc-j40","type":"judge","source":"判断 40","prompt":"喷枪扇面搭接应均匀，一般搭接 1/2～2/3 为宜。","answer":true,"explain":"扇面搭接均匀，一般搭接 1/2～2/3。"},{"id":"doc-s01","type":"single","source":"原单选 1","prompt":"汽车表面涂装一定是____。","options":[{"id":"A","text":"单涂层涂装"},{"id":"B","text":"多涂层涂装"},{"id":"C","text":"素色漆涂装"},{"id":"D","text":"金属漆涂装"}],"answer":["B"],"explain":"汽车表面涂装通常包括底漆、中涂、色漆、清漆等多层结构。素色漆、金属漆、珍珠漆是面漆类型，不是层数。"},{"id":"doc-s06","type":"single","source":"原单选 6","prompt":"汽车涂装的作用不包括____。","options":[{"id":"A","text":"防腐蚀保护"},{"id":"B","text":"装饰美观"},{"id":"C","text":"标识识别"},{"id":"D","text":"增加车身重量"}],"answer":["D"],"explain":"作用是保护、装饰、标识与价值提升，不包括增加车身重量。"},{"id":"doc-s07","type":"single","source":"原单选 7","prompt":"涂料的成膜物质主要是____。","options":[{"id":"A","text":"颜料"},{"id":"B","text":"树脂"},{"id":"C","text":"溶剂"},{"id":"D","text":"助剂"}],"answer":["B"],"explain":"成膜物质主要是树脂，它形成连续涂膜并决定漆膜基本性能。"},{"id":"doc-s08","type":"single","source":"原单选 8","prompt":"喷枪操作时，枪距一般保持在____cm 左右。","options":[{"id":"A","text":"5～10"},{"id":"B","text":"15～20"},{"id":"C","text":"30～40"},{"id":"D","text":"50～60"}],"answer":["B"],"explain":"枪距一般保持 15～20 cm 左右。"},{"id":"doc-s09","type":"single","source":"原单选 9","prompt":"涂装作业中人体容易受到伤害的关键部位不包括____。","options":[{"id":"A","text":"眼睛"},{"id":"B","text":"呼吸系统"},{"id":"C","text":"皮肤"},{"id":"D","text":"脚部"}],"answer":["D"],"explain":"三个关键部位是眼睛、呼吸系统、皮肤，脚部不在其中。"},{"id":"doc-s10","type":"single","source":"原单选 10","prompt":"原子灰刮涂前，对表面的处理要求不包括____。","options":[{"id":"A","text":"干透"},{"id":"B","text":"除油"},{"id":"C","text":"吹尘"},{"id":"D","text":"厚涂底漆"}],"answer":["D"],"explain":"刮涂前要干透、除油、吹尘、清洁；不是“厚涂底漆”，底漆应薄涂。"},{"id":"doc-s11","type":"single","source":"原单选 11","prompt":"打磨羽状边时，常用的砂纸型号顺序为____。","options":[{"id":"A","text":"240#→180#→120#→80#"},{"id":"B","text":"80#→120#→180#→240#"},{"id":"C","text":"120#→80#→240#→180#"},{"id":"D","text":"180#→240#→80#→120#"}],"answer":["B"],"explain":"按《复习.doc》：80# → 120# → 180# → 240#，由粗到细逐级打磨。"},{"id":"doc-s13","type":"single","source":"原单选 13","prompt":"原子灰固化剂的主要作用是____。","options":[{"id":"A","text":"促进固化干燥"},{"id":"B","text":"调节颜色"},{"id":"C","text":"增加附着力"},{"id":"D","text":"改善打磨性"}],"answer":["A"],"explain":"固化剂的主要作用是促进固化干燥；颜色区分只是帮助判断混合。"},{"id":"doc-s14","type":"single","source":"原单选 14","prompt":"涂装作业中的安全隐患不包括____。","options":[{"id":"A","text":"火灾爆炸"},{"id":"B","text":"中毒"},{"id":"C","text":"粉尘危害"},{"id":"D","text":"提高效率"}],"answer":["D"],"explain":"火灾爆炸、中毒、粉尘危害都是安全隐患；“提高效率”不是。"},{"id":"doc-s15","type":"single","source":"原单选 15","prompt":"施涂环氧底漆的正确操作不包括____。","options":[{"id":"A","text":"先吹尘除油"},{"id":"B","text":"薄涂"},{"id":"C","text":"不漏涂"},{"id":"D","text":"厚涂一遍完成"}],"answer":["D"],"explain":"应先吹尘除油，再薄涂、不漏涂、避免流挂；不是厚涂一遍。"},{"id":"doc-s17","type":"single","source":"原单选 17","prompt":"红外线烤灯烘烤原子灰时，板件温度不宜超过____。","options":[{"id":"A","text":"40℃"},{"id":"B","text":"60℃"},{"id":"C","text":"80℃"},{"id":"D","text":"100℃"}],"answer":["B"],"explain":"按《复习.doc》选 B：60℃。注意 PPT 写“≤50℃”，两份资料不一致。"},{"id":"doc-s18","type":"single","source":"原单选 18","prompt":"喷漆房内气流要求不包括____。","options":[{"id":"A","text":"自上而下"},{"id":"B","text":"气流速度约 3 米/秒"},{"id":"C","text":"微正压"},{"id":"D","text":"负压"}],"answer":["D"],"explain":"喷漆房内应为微正压；负压用于排风除尘系统。"},{"id":"doc-s20","type":"single","source":"原单选 20","prompt":"涂装作业中个人防护用品不包括____。","options":[{"id":"A","text":"防毒面具"},{"id":"B","text":"护目镜"},{"id":"C","text":"防溶剂手套"},{"id":"D","text":"拖鞋"}],"answer":["D"],"explain":"应使用防毒面具、护目镜、防溶剂手套、防护服等；拖鞋不是防护用品。"},{"id":"doc-m02","type":"multi","source":"原多选 2","prompt":"对损伤区域除旧漆，正确的操作是____。","options":[{"id":"A","text":"打磨机起动后再接触板件"},{"id":"B","text":"磨穿露出裸金属更好"},{"id":"C","text":"戴防尘口罩"},{"id":"D","text":"戴护目镜"}],"answer":["A","C","D"],"explain":"A 正确（先起动后接触）；B 错误（会破坏防腐层、扩大损伤）；除旧漆要戴防尘口罩和护目镜。"},{"id":"doc-m03","type":"multi","source":"原多选 3","prompt":"汽车原厂漆的涂层包括____。","options":[{"id":"A","text":"环氧底漆层"},{"id":"B","text":"中涂底漆层"},{"id":"C","text":"底色漆层"},{"id":"D","text":"清漆层"}],"answer":["B","C","D"],"explain":"按《复习.doc》原答案选 B、C、D，不选 A“环氧底漆层”。PPT 把底漆列入典型结构，并称制造涂装含电泳底漆；这里不要把修复用环氧底漆和原厂电泳底漆混为一谈，考试按题干和老师口径。"},{"id":"doc-m04","type":"multi","source":"原多选 4","prompt":"汽车涂装打磨时使用哪些材料？____","options":[{"id":"A","text":"砂纸"},{"id":"B","text":"精磨砂棉"},{"id":"C","text":"菜瓜布"},{"id":"D","text":"砂带"}],"answer":["A","B","C","D"],"explain":"按原稿答案，四种都可在涂装打磨中使用；按工序和部位选择。"},{"id":"doc-m05","type":"multi","source":"原多选 5","prompt":"对涂装的正确认识是____。","options":[{"id":"A","text":"塑料件也可涂装"},{"id":"B","text":"涂料应干净"},{"id":"C","text":"素色漆较易修复"},{"id":"D","text":"漆料应配套使用"}],"answer":["A","B","C","D"],"explain":"四项均按原稿判为正确。PPT 补充：塑料件要专用底漆/附着力促进剂；杂质会造成颗粒、缩孔；素色漆无定向排列问题、较易修；底漆、中涂、面漆、清漆要同体系配套。"},{"id":"doc-m06","type":"multi","source":"原多选 6","prompt":"汽车涂装的作用包括____。","options":[{"id":"A","text":"防腐蚀保护"},{"id":"B","text":"装饰美观"},{"id":"C","text":"标识识别"},{"id":"D","text":"提高商品价值"}],"answer":["A","B","C","D"],"explain":"保护、装饰、标识与价值提升；防腐蚀防锈耐候、美观色彩、识别车辆并提高商品价值。"},{"id":"doc-m07","type":"multi","source":"原多选 7","prompt":"涂料的组成部分包括____。","options":[{"id":"A","text":"树脂"},{"id":"B","text":"颜料"},{"id":"C","text":"溶剂"},{"id":"D","text":"助剂"}],"answer":["A","B","C","D"],"explain":"树脂（成膜物质）、颜料、溶剂、助剂，四大组成。"},{"id":"doc-m08","type":"multi","source":"原多选 8","prompt":"喷枪操作的要求包括____。","options":[{"id":"A","text":"枪距适当"},{"id":"B","text":"枪速均匀"},{"id":"C","text":"枪身垂直于板面"},{"id":"D","text":"扇面搭接均匀"}],"answer":["A","B","C","D"],"explain":"枪距 15～20 cm、枪速均匀、枪身垂直板面、扇面搭接 1/2～2/3。"},{"id":"doc-m09","type":"multi","source":"原多选 9","prompt":"涂装作业中人体容易受到伤害的关键部位是____。","options":[{"id":"A","text":"眼睛"},{"id":"B","text":"呼吸系统"},{"id":"C","text":"皮肤"},{"id":"D","text":"脚部"}],"answer":["A","B","C"],"explain":"三个关键部位是眼睛、呼吸系统、皮肤，不包括脚部。"},{"id":"doc-m10","type":"multi","source":"原多选 10","prompt":"原子灰刮涂前，对表面的处理要求包括____。","options":[{"id":"A","text":"干透"},{"id":"B","text":"除油"},{"id":"C","text":"吹尘"},{"id":"D","text":"清洁"}],"answer":["A","B","C","D"],"explain":"表面必须干透，并除油、吹尘、清洁，做到无油污、无粉尘、无水分。"},{"id":"doc-m11","type":"multi","source":"原多选 11","prompt":"打磨羽状边时常用的砂纸型号有____。","options":[{"id":"A","text":"80#"},{"id":"B","text":"120#"},{"id":"C","text":"180#"},{"id":"D","text":"240#"}],"answer":["A","B","C","D"],"explain":"按《复习.doc》常用顺序为 80#、120#、180#、240#。"},{"id":"doc-m12","type":"multi","source":"原多选 12","prompt":"喷烤漆房的功能包括____。","options":[{"id":"A","text":"喷漆"},{"id":"B","text":"烤漆"},{"id":"C","text":"打磨"},{"id":"D","text":"除旧漆"}],"answer":["A","B"],"explain":"喷烤漆房把喷漆与烤漆两种功能结合；打磨、除旧漆不是它的功能。"},{"id":"doc-m13","type":"multi","source":"原多选 13","prompt":"原子灰固化剂的作用是____。","options":[{"id":"A","text":"促进固化干燥"},{"id":"B","text":"调节颜色"},{"id":"C","text":"增加附着力"},{"id":"D","text":"改善打磨性"}],"answer":["A"],"explain":"固化剂的主要作用是促进固化干燥；颜色只是基料与固化剂的区分手段。"},{"id":"doc-m14","type":"multi","source":"原多选 14","prompt":"涂装作业中的安全隐患包括____。","options":[{"id":"A","text":"火灾爆炸"},{"id":"B","text":"中毒"},{"id":"C","text":"粉尘危害"},{"id":"D","text":"机械伤害"}],"answer":["A","B","C","D"],"explain":"还包括电气伤害、滑倒绊倒、通风不良等；四项都属于安全隐患。"},{"id":"doc-m15","type":"multi","source":"原多选 15","prompt":"施涂环氧底漆的正确操作包括____。","options":[{"id":"A","text":"先吹尘除油"},{"id":"B","text":"薄涂"},{"id":"C","text":"不漏涂"},{"id":"D","text":"厚涂一遍完成"}],"answer":["A","B","C"],"explain":"先吹尘除油，薄涂、不漏涂、避免流挂；不应厚涂一遍。固化后再做下一道。"},{"id":"doc-m16","type":"multi","source":"原多选 16","prompt":"碳粉指示层的作用是____。","options":[{"id":"A","text":"检验打磨后的缺陷"},{"id":"B","text":"指示高点"},{"id":"C","text":"指示低点"},{"id":"D","text":"检查旧漆残留"}],"answer":["A","B","D"],"explain":"碳粉层用于检验打磨缺陷、指示高点、检查旧漆残留，不是指示低点。"},{"id":"doc-m17","type":"multi","source":"原多选 17","prompt":"红外线烤灯烘烤原子灰时，应注意____。","options":[{"id":"A","text":"距板件约 70 cm"},{"id":"B","text":"板件温度不超过 60℃"},{"id":"C","text":"均匀烘烤"},{"id":"D","text":"越近越好"}],"answer":["A","B","C"],"explain":"距离约 70 cm、温度不超过 60℃、均匀烘烤，不是越近越好。注意 PPT 写 ≤50℃，两资料口径不一致。"},{"id":"doc-m18","type":"multi","source":"原多选 18","prompt":"喷漆房内气流要求包括____。","options":[{"id":"A","text":"自上而下"},{"id":"B","text":"气流速度约 3 米/秒"},{"id":"C","text":"微正压"},{"id":"D","text":"负压"}],"answer":["A","B","C"],"explain":"气流自上而下、约 3 m/s，室内微正压；不是负压。"},{"id":"doc-m19","type":"multi","source":"原多选 19","prompt":"原子灰混合时，固化剂用量____。","options":[{"id":"A","text":"过多会开裂"},{"id":"B","text":"过少难以固化"},{"id":"C","text":"有容许范围"},{"id":"D","text":"可随意添加"}],"answer":["A","B","C"],"explain":"过多开裂、过少不干；有容许范围，可随气温适当调整，但不能随意添加。"},{"id":"doc-m20","type":"multi","source":"原多选 20","prompt":"涂装作业中个人防护用品包括____。","options":[{"id":"A","text":"防毒面具"},{"id":"B","text":"护目镜"},{"id":"C","text":"防溶剂手套"},{"id":"D","text":"防护服"}],"answer":["A","B","C","D"],"explain":"呼吸、眼睛、皮肤都要防护：防毒面具、护目镜、防溶剂手套、防护服。"},{"id":"doc-a01","type":"short","source":"叙述 1","prompt":"车间会存在哪些安全隐患？","reference":["易燃易爆溶剂、涂料存放与使用引起的火灾、爆炸隐患。","有毒有害溶剂挥发造成的中毒与呼吸道伤害。","打磨粉尘、漆雾造成的职业健康危害。","电气设备、烤灯、打磨机等用电安全隐患。","机械伤害（打磨机、举升设备等）。","滑倒、绊倒及通风不良等环境隐患。"],"explain":"按“火灾爆炸—中毒/呼吸—粉尘/漆雾—电气—机械—环境”六类作答。"},{"id":"doc-a02","type":"short","source":"叙述 2","prompt":"刮涂原子灰过程中，为保护施工人员人身安全要穿戴哪些防护用品？","reference":["防毒面具（呼吸防护用品）。","防护眼镜/护目镜。","防溶剂手套（耐化学品手套）。","防护服（工作服）。","必要时戴防护帽、防尘口罩等。"],"explain":"呼吸、眼、皮肤三处都要防护；不要只写一个口罩。"},{"id":"doc-a03","type":"short","source":"叙述 3","prompt":"解释“磨穿”和“磨不透”，并写出打磨原子灰、羽状边常用的砂纸型号及使用位置。","reference":["磨穿：打磨过度，把涂层（或原子灰层）磨透，露出底材/裸金属，甚至损伤板件。","磨不透：打磨不足，旧漆层或缺陷未被磨除，表面未达到要求。","80#：打磨原子灰中间凸起处。","120#：打磨羽状边外 10 mm 处。","180#：打磨羽状边再出外 20 mm 处。","240#：打磨羽状边又再出外 20 mm 处。"],"explain":"按《复习.doc》原文的区域划分记忆；PPT 对羽状边收尾号的表述不同。"},{"id":"doc-a04","type":"short","source":"叙述 4","warning":"原稿同题有 4 组“连线”，如“除旧漆——打磨原子灰”，语义明显错配、没有给出可验证的连线答案，无法可靠还原；本页只练同题中可以确认的“打磨完工依据”，不提供猜测的连线答案。","prompt":"打磨完工的判断依据是什么？","reference":["羽状边过渡平顺、无台阶感。","表面无旧漆、无缺陷（用碳粉指示层检查，无残留高点/缺陷）。","打磨后表面清洁、干透。","达到规定的砂纸型号与粗糙度要求，方可进入下一道工序（如施涂底漆）。"],"explain":"完工标准 = 形状平顺 + 无残留 + 表面洁净干燥 + 粗糙度/砂纸号达标；最后才放行到下一工序。"},{"id":"doc-a05","type":"short","source":"叙述 5","prompt":"汽车涂装的基本要素有哪些？分别是什么含义？","reference":["被涂物：车身板件等需涂装的对象。","涂料：底漆、中涂、底色漆、清漆等配套材料。","涂装工艺与设备：打磨、喷涂、烘干等工艺，以及喷枪、喷烤漆房等设备。","涂装环境：温度、湿度、洁净度、通风、照明等作业条件。"],"explain":"四个要素：被涂物、涂料、工艺与设备、环境。"},{"id":"doc-a06","type":"short","source":"叙述 6","prompt":"汽车涂装有哪些作用？","reference":["保护作用：防腐蚀、防锈、耐候，延长车身使用寿命。","装饰作用：美观、色彩，提升外观质量。","标识与价值提升作用：识别车辆，提高商品价值。"],"explain":"保护、装饰、标识与价值提升。"},{"id":"doc-a07","type":"short","source":"叙述 7","prompt":"涂料的四大组成部分及各自的作用是什么？","reference":["树脂（成膜物质）：形成连续涂膜，决定涂膜基本性能，黏结颜料并附着于表面。","颜料：赋予颜色和遮盖力；体质颜料可增加厚度、改善打磨性。","溶剂：溶解稀释树脂、调节黏度和施工性能，施工后挥发。","助剂：用量少但显著改善涂料或涂膜性能（固化、流平、消泡、防沉等）。"],"explain":"每种成分要说“是什么 + 起什么作用”，不要只列四个名词。"},{"id":"doc-a08","type":"short","source":"叙述 8","prompt":"喷枪操作的四项要求是什么？","reference":["枪距适当，约 15～20 cm。","枪速均匀一致。","枪身垂直于板件表面走枪。","扇面搭接均匀，一般搭接 1/2～2/3。"],"explain":"四项 + 两处数值：枪距 15～20 cm；搭接 1/2～2/3。"},{"id":"doc-a09","type":"short","source":"叙述 9","prompt":"人体 3 个关键易受伤害部位及防护措施是什么？","reference":["眼睛：戴护目镜。","呼吸系统：戴防毒面具（活性炭滤毒罐）。","皮肤：戴防溶剂手套、穿防护服。","同时注意通风，站在气流上风方向。"],"explain":"每个部位对应防护用品：眼—护目镜，呼吸—防毒面具，皮肤—手套/防护服。"},{"id":"doc-a10","type":"short","source":"叙述 10","prompt":"制造涂装与修复涂装有什么区别？","reference":["制造涂装：新车制造时在工厂完成的原厂涂装，含电泳底漆、中涂、底色漆、清漆等；工艺规范、自动化程度高。","修复涂装：对使用中损伤漆面进行局部或整车修复；需除旧漆、打磨羽状边、刮原子灰、施涂底漆及面漆等；手工操作多、针对性强。"],"explain":"从场所、对象、包含涂层/工序、自动化与手工程度四个角度对比。"},{"id":"doc-a11","type":"short","source":"叙述 11","prompt":"打磨机操作的安全注意事项有哪些？","reference":["使用前检查砂纸安装牢固、设备完好。","调整好转速后先起动，再接触板件。","戴防尘口罩和护目镜。","不得磨穿板件。","注意用电安全，避免机械伤害。"],"explain":"可记：检查—调转速/先起动—防护—不磨穿—用电/机械安全。"},{"id":"doc-a12","type":"short","source":"叙述 12","prompt":"刮涂原子灰前，对被涂表面的处理要求有哪些？","reference":["表面必须干透。","除油、吹尘、清洁。","裸金属先施涂环氧底漆并固化。","表面无油污、无粉尘、无水分。"],"explain":"干透 + 干净 + 裸金属要先做环氧底漆并固化。"},{"id":"doc-a13","type":"short","source":"叙述 13","prompt":"原子灰混合时，固化剂用量对干燥质量有什么影响？","reference":["固化剂过多：干燥后易开裂。","固化剂过少：难以固化干燥。","固化剂容许量有一定范围，可随气温变化调整。","通过混合后颜色判断混合比，充分搅拌均匀，并在适用期内用完。"],"explain":"“过多—开裂、过少—不干、有范围—可随温度调、颜色判断—充分搅匀—适用期内用完”。"},{"id":"doc-a14","type":"short","source":"叙述 14","prompt":"喷烤漆房的功能是什么？操作时对气压、气流有什么要求？","reference":["功能：喷漆与烤漆两种功能结合。","气压：内部微正压，防止外部灰尘进入。","气流：自上而下，气流速度约 3 米/秒。","操作人员由边小门进出。"],"explain":"功能、气压、气流方向与速度、进出小门，四点答全。"},{"id":"doc-a15","type":"short","source":"叙述 15","prompt":"羽状边打磨的目的是什么？打磨顺序是什么？","reference":["目的：使新旧漆层之间平顺过渡，避免出现台阶。","顺序：由粗到细逐级打磨，常用 80#→120#→180#→240#。"],"explain":"目的关键词：新旧漆层、平顺过渡、无台阶；顺序由粗到细。PPT 对收尾号写法不同。"},{"id":"doc-a16","type":"short","source":"叙述 16","prompt":"碳粉指示层的作用及使用方法是什么？","reference":["作用：检验打磨后的缺陷、指示高点、检查旧漆残留。","用法：打磨前/打磨过程中施涂在表面，打磨后观察残留情况判断缺陷与高点。PPT 补充：必要时再施涂、再打磨。"],"explain":"不是换砂纸时用，而是在打磨前和打磨过程中用来“显影”高点、缺陷和旧漆残留。"},{"id":"doc-a17","type":"short","source":"叙述 17","prompt":"施涂环氧底漆的操作要点有哪些？","reference":["先吹尘、除油。","薄涂、不漏涂。","避免流挂。","完全固化后再进行下一道工序。","固化后可用菜瓜布处理去光。"],"explain":"先清洁 → 薄涂不漏 → 防流挂 → 完全固化 → 菜瓜布处理去光。"},{"id":"doc-a18","type":"short","source":"叙述 18","prompt":"原子灰多层刮涂时应注意哪些事项？","reference":["第一道须充分干燥后再刮下一道。","每道应在一两个来回中刮平，手法要快要稳，不可来回拖拉。","控制层厚，避免过厚开裂。","混合后按规定时间用完。"],"explain":"“干透再下一道、一两个来回快稳不拖拉、控制层厚、适用期内用完”。"},{"id":"doc-a19","type":"short","source":"叙述 19","prompt":"涂装作业中通风与气流组织为什么重要？","reference":["及时排除有毒有害溶剂蒸气和漆雾。","保证操作人员呼吸区域空气清洁。","防止漆雾扩散、粉尘污染涂面。","气流自上而下、速度约 3 米/秒，配合微正压保证涂装质量与安全。"],"explain":"既保护人的呼吸，也保护漆面不被漆雾、粉尘污染。"},{"id":"doc-a20","type":"short","source":"叙述 20","prompt":"打磨完工的判断依据有哪些？","reference":["羽状边过渡平顺、无台阶感。","表面无旧漆、无缺陷（用碳粉指示层检查，无残留高点/缺陷）。","打磨后表面清洁、干透。","达到规定的砂纸型号与粗糙度要求，方可进入下一道工序。"],"explain":"与叙述第 4 题后半部分相同，可当作第二次复述。"}]}</script>
+  <script>(function () {
+  "use strict";
+
+  const DATA = JSON.parse(document.getElementById("study-data").textContent);
+  const TYPE_LABEL = {
+    judge: "判断",
+    single: "单选",
+    multi: "多选",
+    fill: "填空",
+    term: "名词解释",
+    short: "简答"
+  };
+  const OPEN_TYPES = new Set(["term", "short"]);
+  const STORAGE_KEY = "coating-study-v3:" + DATA.id;
+  const byId = new Map(DATA.questions.map(function (q) { return [q.id, q]; }));
+
+  const els = {
+    quizPanel: document.getElementById("quizPanel"),
+    reviewPanel: document.getElementById("reviewPanel"),
+    tabQuiz: document.getElementById("tab-quiz"),
+    tabReview: document.getElementById("tab-review"),
+    tabQuizCount: document.getElementById("tab-quiz-count"),
+    filter: document.getElementById("typeFilter"),
+    shuffle: document.getElementById("shuffleToggle"),
+    restart: document.getElementById("restartRound"),
+    side: document.getElementById("sideMount"),
+    mount: document.getElementById("questionMount"),
+    search: document.getElementById("reviewSearch"),
+    searchCount: document.getElementById("reviewSearchCount"),
+    expand: document.getElementById("expandAll"),
+    collapse: document.getElementById("collapseAll"),
+    reviewEmpty: document.getElementById("reviewEmpty")
+  };
+
+  let state = null;
+  let currentDraft = null;
+  let reviewInited = false;
+
+  function defaultState() {
+    return {
+      filter: "all",
+      shuffle: true,
+      tab: "quiz",
+      order: [],
+      index: 0,
+      responses: {},
+      onlyWrong: false
+    };
+  }
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function shuffleArray(items) {
+    const arr = items.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function buildOrder(filter, shouldShuffle, ids) {
+    let list = ids ? ids.slice() : DATA.questions
+      .filter(function (q) { return filter === "all" || q.type === filter; })
+      .map(function (q) { return q.id; });
+    if (shouldShuffle) list = shuffleArray(list);
+    return list;
+  }
+
+  function filterLabel(filter) {
+    return filter === "all" ? "全部题型" : (TYPE_LABEL[filter] || filter);
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      const next = Object.assign(defaultState(), parsed || {});
+      if (next.filter !== "all" && !DATA.questions.some(function (q) { return q.type === next.filter; })) {
+        next.filter = "all";
+      }
+      if (!parsed.responses || typeof parsed.responses !== "object") next.responses = {};
+      if (!Array.isArray(parsed.order)) next.order = [];
+      next.order = next.order.filter(function (id) { return byId.has(id); });
+      if (!next.order.length) next.order = buildOrder(next.filter, next.shuffle);
+      if (!Number.isFinite(next.index)) next.index = 0;
+      next.index = Math.max(0, Math.min(next.index, next.order.length));
+      next.shuffle = !!next.shuffle;
+      next.onlyWrong = !!next.onlyWrong;
+      next.tab = next.tab === "review" ? "review" : "quiz";
+      return next;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      /* File-mode browsers can disable storage; the page still works in memory. */
+    }
+  }
+
+  function hasProgress() {
+    return Object.keys(state.responses).some(function (id) {
+      return state.responses[id] && state.responses[id].submitted;
+    });
+  }
+
+  function getStats() {
+    let answered = 0;
+    let correct = 0;
+    let wrong = 0;
+    state.order.forEach(function (id) {
+      const response = state.responses[id];
+      if (!response || !response.submitted) return;
+      answered += 1;
+      if (response.correct === true) correct += 1;
+      else if (response.correct === false) wrong += 1;
+    });
+    return {
+      answered: answered,
+      correct: correct,
+      wrong: wrong,
+      pending: answered - correct - wrong,
+      graded: correct + wrong,
+      accuracy: correct + wrong ? Math.round((correct / (correct + wrong)) * 100) : null,
+      total: state.order.length
+    };
+  }
+
+  function setTab(tab, options) {
+    const opts = options || {};
+    state.tab = tab;
+    saveState();
+    const isQuiz = tab === "quiz";
+    els.quizPanel.hidden = !isQuiz;
+    els.reviewPanel.hidden = isQuiz;
+    els.tabQuiz.setAttribute("aria-selected", String(isQuiz));
+    els.tabReview.setAttribute("aria-selected", String(!isQuiz));
+    if (isQuiz) {
+      renderQuiz();
+    } else if (!reviewInited) {
+      initReview();
+    }
+    if (opts.scroll) {
+      const tabbar = document.querySelector(".tabbar");
+      window.scrollTo({
+        top: Math.max(0, tabbar.getBoundingClientRect().top + window.scrollY),
+        behavior: prefersReducedMotion() ? "auto" : "smooth"
+      });
+    }
+  }
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function scrollToQuestion() {
+    const top = els.mount.getBoundingClientRect().top + window.scrollY - 84;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: prefersReducedMotion() ? "auto" : "smooth"
+    });
+  }
+
+  function focusFeedback() {
+    const heading = els.mount.querySelector(".feedback h3");
+    if (heading) {
+      heading.focus({ preventScroll: true });
+    }
+  }
+
+  function promptHtml(q) {
+    if (q.type !== "fill") return esc(q.prompt).replace(/\n/g, "<br>");
+    return esc(q.prompt).replace(/\{(\d+)\}/g, function (match, idx) {
+      return '<span class="blank-chip">第 ' + (Number(idx) + 1) + " 空</span>";
+    });
+  }
+
+  function hintFor(q) {
+    if (q.type === "judge") return "选择一个判断，再提交。";
+    if (q.type === "single") return "本题只有一个正确选项。";
+    if (q.type === "multi") return "本题可能有多个正确选项，选全才算对。";
+    if (q.type === "fill") return "每个空都要填写；数字、文字或带单位都可以。";
+    if (q.type === "term") return "先把自己的定义或要点写出来，再看参考答案；意思对即可。";
+    return "先分点写出你的答案，再对照参考答案自评；措辞不同不等于答错。";
+  }
+
+  function answerSummary(q) {
+    if (q.type === "judge") return q.answer ? "正确" : "错误";
+    if (q.type === "single") {
+      const opt = q.options.find(function (o) { return o.id === q.answer[0]; });
+      return q.answer[0] + (opt ? " · " + opt.text : "");
+    }
+    if (q.type === "multi") return q.answer.join("、");
+    if (q.type === "fill") {
+      return q.blanks.map(function (b, i) { return (i + 1) + ". " + b.display; }).join("<br>");
+    }
+    return "";
+  }
+
+  function plainPrompt(q) {
+    return q.prompt.replace(/\{\d+\}/g, "____");
+  }
+
+  function sideHtml(stats) {
+    const total = stats.total;
+    const pct = total ? Math.round((stats.answered / total) * 100) : 0;
+    const roundLabel = state.onlyWrong
+      ? "错题重练 · " + total + " 题"
+      : filterLabel(state.filter) + " · " + (state.shuffle ? "随机题序" : "原稿顺序");
+    return [
+      '<aside class="side-card" aria-label="本轮进度">',
+      '  <p class="side-kicker">本轮练习</p>',
+      '  <h2 class="side-title">进度与正确率</h2>',
+      '  <div class="ring-wrap">',
+      '    <div class="progress-ring" style="--pct:' + pct + '" role="img" aria-label="本轮完成 ' + pct + '%">',
+      '      <div class="ring-text"><strong>' + stats.answered + "/" + total + '</strong><span>已完成</span></div>',
+      "    </div>",
+      "  </div>",
+      '  <p class="side-round">' + esc(roundLabel) + "</p>",
+      '  <dl class="side-stats">',
+      '    <div><dt>已作</dt><dd>' + stats.answered + "</dd></div>",
+      '    <div><dt>答对</dt><dd>' + stats.correct + "</dd></div>",
+      '    <div><dt>答错</dt><dd>' + stats.wrong + "</dd></div>",
+      '    <div><dt>待评</dt><dd>' + stats.pending + "</dd></div>",
+      "  </dl>",
+      '  <p class="side-note">提交后才看答案；每题都可以重做，次数不限。主观题按参考答案自评，争议题不计分。</p>',
+      "</aside>"
+    ].join("");
+  }
+
+  function optionsHtml(q, response) {
+    const answered = !!(response && response.submitted);
+    const selected = new Set(answered ? (response.selected || []) : Array.from(currentDraft.selected));
+    const options = q.type === "judge"
+      ? [{ id: "true", text: "正确" }, { id: "false", text: "错误" }]
+      : q.options;
+    return options.map(function (opt) {
+      let cls = "option";
+      let result = "";
+      const chosen = selected.has(opt.id);
+      if (answered) {
+        let isCorrect;
+        let isWrongChoice = false;
+        if (q.type === "judge") {
+          isCorrect = (opt.id === "true") === q.answer;
+        } else {
+          isCorrect = q.answer.includes(opt.id);
+        }
+        isWrongChoice = chosen && !isCorrect;
+        if (isCorrect) {
+          cls += " is-correct";
+          result = chosen ? "正确" : (q.type === "single" || q.type === "judge" ? "正确答案" : "漏选");
+        } else if (isWrongChoice) {
+          cls += " is-wrong";
+          result = "错选";
+        }
+      }
+      const mark = q.type === "judge" ? (opt.id === "true" ? "✓" : "×") : opt.id;
+      return [
+        '<button type="button" class="' + cls + '" data-option="' + esc(opt.id) + '" aria-pressed="' + chosen + '"' + (answered ? " disabled" : "") + ">",
+        '  <span class="option-mark">' + esc(mark) + "</span>",
+        '  <span class="option-text">' + esc(opt.text) + "</span>",
+        result ? '  <span class="option-result">' + result + "</span>" : "",
+        "</button>"
+      ].join("");
+    }).join("");
+  }
+
+  function fillHtml(q, response) {
+    const answered = !!(response && response.submitted);
+    const values = answered ? (response.values || []) : (currentDraft ? currentDraft.values : []);
+    return q.blanks.map(function (blank, i) {
+      let cls = "blank-field";
+      if (answered && response.fieldCorrect) {
+        if (response.correct === true || (response.fieldCorrect[i] === true && !q.disputed)) cls += " is-correct";
+        else if (response.fieldCorrect[i] === false && !q.disputed) cls += " is-wrong";
+      }
+      return [
+        '<div class="' + cls + '">',
+        '  <label for="blank-' + esc(q.id) + "-" + i + '">第 ' + (i + 1) + " 空</label>",
+        '  <input id="blank-' + esc(q.id) + "-" + i + '" class="blank-input" data-blank="' + i + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入第 ' + (i + 1) + ' 空答案" value="' + esc(values[i] || "") + '"' + (answered ? " disabled" : "") + ">",
+        "</div>"
+      ].join("");
+    }).join("");
+  }
+
+  function answerReveal(label, innerHtml) {
+    return '<div class="answer-reveal"><strong>' + esc(label) + "</strong>" + innerHtml + "</div>";
+  }
+
+  function referenceHtml(items) {
+    if (!items || !items.length) return "";
+    if (items.length === 1) return '<p class="answer-main">' + esc(items[0]) + "</p>";
+    return "<ul>" + items.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>";
+  }
+
+  function feedbackHtml(q, response) {
+    const isOpen = OPEN_TYPES.has(q.type);
+    const isPendingSelf = isOpen && response.correct === null;
+    let cls = "feedback";
+    let icon = "!";
+    let kicker = "作答反馈";
+    let title = "还差一点，再对照一下";
+
+    if (q.disputed) {
+      cls += " is-neutral";
+      kicker = "资料校订";
+      title = "这道题资料自相矛盾，不计对错";
+    } else if (isPendingSelf) {
+      cls += " is-soft";
+      icon = "≡";
+      kicker = "对照自评";
+      title = "先对照参考答案，再给自己评分";
+    } else if (response.correct === true) {
+      cls += " is-correct";
+      icon = "✓";
+      title = isOpen ? "自评：这道题答对了" : "回答正确";
+    } else {
+      cls += " is-wrong";
+      icon = "×";
+      title = isOpen ? "自评：还需要再练一次" : "还没全对，看看答案与依据";
+    }
+
+    const parts = [
+      '<div class="' + cls + '" role="status" aria-live="polite">',
+      '  <div class="feedback-head">',
+      '    <span class="feedback-icon" aria-hidden="true">' + icon + "</span>",
+      "    <div>",
+      '      <div class="feedback-kicker">' + kicker + "</div>",
+      '      <h3 tabindex="-1">' + esc(title) + "</h3>",
+      "    </div>",
+      "  </div>"
+    ];
+
+    if (q.disputed) {
+      parts.push(answerReveal("原稿填写（仅记录原稿，不作为正确标准）", "<p>" + esc(q.blanks[0].display) + "</p>"));
+    } else if (isOpen) {
+      parts.push(answerReveal("参考答案", referenceHtml(q.reference)));
+    } else if (q.type === "fill") {
+      parts.push(answerReveal("参考答案", "<p>" + answerSummary(q) + "</p>"));
+    } else {
+      parts.push(answerReveal("正确答案", "<p class=\"answer-main\">" + esc(answerSummary(q)) + "</p>"));
+    }
+
+    if (q.explain) {
+      parts.push('<p class="why-text"><strong>' + (isOpen ? "答题提示：" : "为什么：") + "</strong>" + esc(q.explain) + "</p>");
+    }
+
+    if (isOpen) {
+      parts.push(
+        '<div class="selfcheck">',
+        "  <span>对照后自评：</span>",
+        '  <button type="button" class="btn btn-small btn-outline' + (response.correct === true ? " is-picked" : "") + '" data-self="true" aria-pressed="' + (response.correct === true) + '">我答对了</button>',
+        '  <button type="button" class="btn btn-small btn-outline' + (response.correct === false ? " is-picked" : "") + '" data-self="false" aria-pressed="' + (response.correct === false) + '">还没答对</button>',
+        "</div>"
+      );
+    }
+
+    parts.push("</div>");
+    return parts.join("");
+  }
+
+  function warningHtml(text) {
+    return '<div class="source-notice" style="margin-top:20px"><span class="notice-mark" aria-hidden="true">!</span><div><strong>读题提示</strong>' + esc(text) + "</div></div>";
+  }
+
+  function questionHtml(q, response) {
+    const answered = !!(response && response.submitted);
+    const label = TYPE_LABEL[q.type];
+    const position = state.index + 1;
+    const total = state.order.length;
+    const pct = total ? Math.round((state.index / total) * 100) : 0;
+    const parts = [
+      '<article class="question-card" id="questionCard">',
+      '  <div class="question-topline">',
+      '    <span class="type-badge type-' + q.type + '">' + esc(label) + "</span>",
+      '    <span class="source-tag">' + esc(q.source) + "</span>"
+    ];
+    if (q.edited) parts.push('    <span class="status-tag">已校订表达</span>');
+    if (q.disputed) parts.push('    <span class="status-tag disputed">资料存疑 · 不计分</span>');
+    parts.push(
+      '    <span class="q-index"><b>' + String(position).padStart(2, "0") + "</b> / " + String(total).padStart(2, "0") + "</span>",
+      "  </div>",
+      '  <div class="question-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>',
+      '  <h2 class="q-prompt" id="questionTitle">' + promptHtml(q) + "</h2>",
+      '  <p class="q-hint">' + esc(hintFor(q)) + "</p>"
+    );
+
+    if (q.warning) parts.push(warningHtml(q.warning));
+
+    if (q.type === "judge" || q.type === "single" || q.type === "multi") {
+      parts.push('<div class="option-list" role="group" aria-labelledby="questionTitle">' + optionsHtml(q, response) + "</div>");
+    } else if (q.type === "fill") {
+      parts.push('<div class="fill-grid">' + fillHtml(q, response) + "</div>");
+    } else {
+      const text = answered ? (response.text || "") : "";
+      parts.push('<textarea class="answer-box" id="openAnswer" placeholder="在这里写下你的答案…"' + (answered ? " disabled" : "") + ">" + esc(text) + "</textarea>");
+      parts.push('<p class="answer-note">提示：先分点写清楚，再看参考答案。提交后不会自动判分，由你对照要点自评。</p>');
+    }
+
+    if (answered) parts.push(feedbackHtml(q, response));
+
+    parts.push('<div class="question-actions">');
+    if (state.index > 0) {
+      parts.push('<button type="button" class="btn btn-ghost" data-action="prev">← 上一题</button>');
+    }
+    if (!answered) {
+      parts.push('  <span class="action-spacer"></span>');
+      parts.push('<button type="button" class="btn btn-primary" id="submitAnswer" data-action="submit" disabled>提交答案</button>');
+    } else {
+      parts.push('<button type="button" class="btn btn-outline" data-action="retry">重做本题</button>');
+      parts.push('  <span class="action-spacer"></span>');
+      parts.push('<p class="retry-note">不限次重试 · 重做不扣分</p>');
+      parts.push('<button type="button" class="btn btn-dark" data-action="next">' + (state.index === state.order.length - 1 ? "查看本轮结果" : "下一题 →") + "</button>");
+    }
+    parts.push("</div>");
+    parts.push("</article>");
+    return parts.join("");
+  }
+
+  function summaryHtml(stats) {
+    const wrongIds = state.order.filter(function (id) {
+      const response = state.responses[id];
+      return response && response.submitted && response.correct === false;
+    });
+    const accuracy = stats.accuracy === null ? "—" : stats.accuracy + "%";
+    const accPct = stats.accuracy === null ? 0 : stats.accuracy;
+    const pendingNote = stats.pending
+      ? '<p class="summary-lead">另有 ' + stats.pending + " 道已提交的题尚未自评或属于争议题，未计入正确率。</p>"
+      : "";
+    const wrongBlock = wrongIds.length ? [
+      '<details class="wrong-review" open>',
+      "  <summary>本轮错题 · " + wrongIds.length + " 道（建议重练）</summary>",
+      "  <ol>" + wrongIds.map(function (id) { return "<li>" + esc(plainPrompt(byId.get(id))) + "</li>"; }).join("") + "</ol>",
+      "</details>"
+    ].join("") : '<p class="summary-lead">这一轮没有标记为答错的题。想巩固得更牢，可以再来一轮。</p>';
+
+    const parts = [
+      '<section class="summary-card" aria-labelledby="summaryTitle">',
+      '  <p class="eyebrow">本轮结果</p>',
+      '  <h2 id="summaryTitle">这一轮，答得怎么样？</h2>',
+      '  <p class="summary-lead">已提交 ' + stats.answered + " / " + stats.total + " 题；正确率只统计已经自动判分或完成自评的题。错题重练不会扣分，也不会限制次数。</p>",
+      '  <div class="summary-grid">',
+      '    <div class="summary-ring">',
+      '      <div class="progress-ring" style="--pct:' + accPct + '" role="img" aria-label="正确率 ' + accuracy + '">',
+      '        <div class="ring-text"><strong>' + accuracy + '</strong><span>正确率</span></div>',
+      "      </div>",
+      "    </div>",
+      '    <div class="summary-metrics">',
+      '      <div class="summary-metric"><b>' + stats.correct + '</b><span>答对（含自评答对）</span></div>',
+      '      <div class="summary-metric"><b>' + stats.wrong + '</b><span>答错（含自评待练）</span></div>',
+      '      <div class="summary-metric"><b>' + stats.pending + '</b><span>待自评 / 争议不计分</span></div>',
+      "    </div>",
+      "  </div>",
+      pendingNote,
+      wrongBlock,
+      '  <div class="summary-actions">'
+    ];
+    if (wrongIds.length) {
+      parts.push('<button type="button" class="btn btn-primary" data-action="summary-wrong">只练本轮错题（' + wrongIds.length + "）</button>");
+    }
+    parts.push('<button type="button" class="btn btn-outline" data-action="new-round">' + (state.shuffle ? "再来一轮 · 重新打乱" : "再来一轮 · 当前题型") + "</button>");
+    parts.push('<button type="button" class="btn btn-ghost" data-action="summary-review">去看复习讲义 →</button>');
+    parts.push("  </div>");
+    parts.push("</section>");
+    return parts.join("");
+  }
+
+  function resetDraftFor(q, response) {
+    if (response && response.submitted) {
+      currentDraft = null;
+      return;
+    }
+    currentDraft = {
+      qid: q.id,
+      type: q.type,
+      selected: new Set(),
+      values: q.type === "fill" ? q.blanks.map(function () { return ""; }) : [],
+      text: ""
+    };
+  }
+
+  function renderQuiz(options) {
+    const opts = options || {};
+    const stats = getStats();
+    els.side.innerHTML = sideHtml(stats);
+    els.tabQuizCount.textContent = stats.answered + "/" + stats.total;
+    if (state.index >= state.order.length) {
+      currentDraft = null;
+      els.mount.innerHTML = summaryHtml(stats);
+      return;
+    }
+    const q = byId.get(state.order[state.index]);
+    const response = state.responses[q.id];
+    resetDraftFor(q, response);
+    els.mount.innerHTML = questionHtml(q, response);
+    updateSubmitEnabled();
+    if (opts.focusFeedback && response && response.submitted) focusFeedback();
+  }
+
+  function updateSubmitEnabled() {
+    const button = document.getElementById("submitAnswer");
+    if (!button || !currentDraft) return;
+    const q = byId.get(currentDraft.qid);
+    let enabled = false;
+    if (q.type === "judge" || q.type === "single" || q.type === "multi") {
+      enabled = currentDraft.selected.size > 0;
+    } else if (q.type === "fill") {
+      enabled = currentDraft.values.every(function (value) { return value.trim() !== ""; });
+    } else {
+      enabled = els.mount.querySelector("#openAnswer").value.trim() !== "";
+    }
+    button.disabled = !enabled;
+  }
+
+  function normalizeAnswer(value) {
+    return String(value || "")
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/\s+/g, "")
+      .replace(/[～〜~—–―−－]/g, "-")
+      .replace(/[，。；、,.!！?？：:（）()\[\]【】「」『』《》〈〉“”"'‘’]/g, "");
+  }
+
+  function submitCurrent() {
+    if (!currentDraft) return;
+    const q = byId.get(currentDraft.qid);
+    const response = { submitted: true };
+    if (q.type === "judge") {
+      response.selected = Array.from(currentDraft.selected);
+      response.correct = (response.selected[0] === "true") === q.answer;
+    } else if (q.type === "single") {
+      response.selected = Array.from(currentDraft.selected).slice(0, 1);
+      response.correct = response.selected[0] === q.answer[0];
+    } else if (q.type === "multi") {
+      response.selected = Array.from(currentDraft.selected);
+      const chosen = new Set(response.selected);
+      response.correct = chosen.size === q.answer.length && q.answer.every(function (id) { return chosen.has(id); });
+    } else if (q.type === "fill") {
+      response.values = currentDraft.values.map(function (value) { return value.trim(); });
+      if (q.disputed) {
+        response.correct = null;
+        response.disputed = true;
+        response.fieldCorrect = null;
+      } else {
+        response.fieldCorrect = q.blanks.map(function (blank, i) {
+          const expected = blank.accept.map(normalizeAnswer);
+          return expected.includes(normalizeAnswer(response.values[i]));
+        });
+        response.correct = response.fieldCorrect.every(Boolean);
+      }
+    } else {
+      response.selected = [];
+      response.text = els.mount.querySelector("#openAnswer").value.trim();
+      response.correct = null;
+    }
+    state.responses[q.id] = response;
+    saveState();
+    renderQuiz({ focusFeedback: true });
+    scrollToQuestion();
+  }
+
+  function goNext() {
+    if (state.index < state.order.length) state.index += 1;
+    saveState();
+    renderQuiz();
+    scrollToQuestion();
+  }
+
+  function goPrev() {
+    if (state.index > 0) state.index -= 1;
+    saveState();
+    renderQuiz();
+    scrollToQuestion();
+  }
+
+  function retryCurrent() {
+    if (state.index >= state.order.length) return;
+    const id = state.order[state.index];
+    delete state.responses[id];
+    saveState();
+    renderQuiz();
+    scrollToQuestion();
+  }
+
+  function startNewRound() {
+    state.onlyWrong = false;
+    state.order = buildOrder(state.filter, state.shuffle);
+    state.responses = {};
+    state.index = 0;
+    saveState();
+    renderQuiz();
+    scrollToQuestion();
+  }
+
+  function confirmRestart(message) {
+    if (!hasProgress()) return true;
+    return window.confirm(message || "重新开始本轮会清空本轮已作答记录，确定继续吗？");
+  }
+
+  function startWrongRound() {
+    const wrongIds = state.order.filter(function (id) {
+      const response = state.responses[id];
+      return response && response.submitted && response.correct === false;
+    });
+    if (!wrongIds.length) return;
+    state.onlyWrong = true;
+    state.order = buildOrder(state.filter, state.shuffle, wrongIds);
+    state.responses = {};
+    state.index = 0;
+    saveState();
+    renderQuiz();
+    scrollToQuestion();
+  }
+
+  function handleMountClick(event) {
+    const selfButton = event.target.closest("[data-self]");
+    if (selfButton) {
+      if (state.index >= state.order.length || !selfButton.closest(".feedback")) return;
+      const q = byId.get(state.order[state.index]);
+      const response = state.responses[q.id];
+      if (!response || !OPEN_TYPES.has(q.type)) return;
+      response.correct = selfButton.dataset.self === "true";
+      saveState();
+      renderQuiz({ focusFeedback: true });
+      return;
+    }
+
+    const optionButton = event.target.closest("[data-option]");
+    if (optionButton) {
+      if (!currentDraft || optionButton.disabled) return;
+      const q = byId.get(currentDraft.qid);
+      const id = optionButton.dataset.option;
+      if (q.type === "multi") {
+        if (currentDraft.selected.has(id)) currentDraft.selected.delete(id);
+        else currentDraft.selected.add(id);
+      } else {
+        currentDraft.selected = new Set([id]);
+      }
+      Array.from(els.mount.querySelectorAll("[data-option]")).forEach(function (button) {
+        button.setAttribute("aria-pressed", String(currentDraft.selected.has(button.dataset.option)));
+      });
+      updateSubmitEnabled();
+      return;
+    }
+
+    const actionButton = event.target.closest("[data-action]");
+    if (!actionButton) return;
+    const action = actionButton.dataset.action;
+    if (action === "submit") submitCurrent();
+    else if (action === "next") goNext();
+    else if (action === "prev") goPrev();
+    else if (action === "retry") retryCurrent();
+    else if (action === "new-round") startNewRound();
+    else if (action === "summary-wrong") startWrongRound();
+    else if (action === "summary-review") setTab("review", { scroll: true });
+  }
+
+  function handleMountInput(event) {
+    if (!currentDraft) return;
+    const target = event.target;
+    const q = byId.get(currentDraft.qid);
+    if (target.classList.contains("blank-input") && q.type === "fill") {
+      const idx = Number(target.dataset.blank);
+      currentDraft.values[idx] = target.value;
+    } else if (target.id === "openAnswer" && OPEN_TYPES.has(q.type)) {
+      currentDraft.text = target.value;
+    } else {
+      return;
+    }
+    updateSubmitEnabled();
+  }
+
+  function initReview() {
+    if (reviewInited) return;
+    reviewInited = true;
+    const cards = Array.from(document.querySelectorAll(".review-card"));
+    const topicCards = cards.filter(function (card) { return !card.classList.contains("editorial-card"); });
+    if (els.expand) {
+      els.expand.addEventListener("click", function () {
+        cards.forEach(function (card) { if (!card.hidden) card.open = true; });
+      });
+    }
+    if (els.collapse) {
+      els.collapse.addEventListener("click", function () {
+        cards.forEach(function (card) { card.open = false; });
+      });
+    }
+    document.querySelectorAll("[data-jump]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const target = document.getElementById(button.dataset.jump);
+        if (!target) return;
+        if (target.tagName === "DETAILS") target.open = true;
+        target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      });
+    });
+    function applyFilter() {
+      const query = els.search.value.trim().toLowerCase();
+      let visibleTopics = 0;
+      let visibleAll = 0;
+      cards.forEach(function (card) {
+        const match = !query || card.textContent.toLowerCase().includes(query);
+        card.hidden = !match;
+        if (match) {
+          visibleAll += 1;
+          if (topicCards.includes(card)) visibleTopics += 1;
+          if (query && card.tagName === "DETAILS") card.open = true;
+        }
+      });
+      els.searchCount.textContent = "显示 " + visibleTopics + " / " + topicCards.length + " 个专题";
+      els.reviewEmpty.hidden = visibleAll !== 0;
+    }
+    if (els.search) els.search.addEventListener("input", applyFilter);
+    applyFilter();
+  }
+
+  function initControls() {
+    els.filter.value = state.filter;
+    els.shuffle.checked = state.shuffle;
+    els.filter.addEventListener("change", function () {
+      if (!confirmRestart("切换题型会开始新一轮并清空本轮作答记录，确定继续吗？")) {
+        els.filter.value = state.filter;
+        return;
+      }
+      state.filter = els.filter.value;
+      state.shuffle = els.shuffle.checked;
+      state.onlyWrong = false;
+      saveState();
+      startNewRound();
+    });
+    els.shuffle.addEventListener("change", function () {
+      if (!confirmRestart("修改题序会重新开始本轮并清空本轮作答记录，确定继续吗？")) {
+        els.shuffle.checked = state.shuffle;
+        return;
+      }
+      state.shuffle = els.shuffle.checked;
+      state.onlyWrong = false;
+      saveState();
+      startNewRound();
+    });
+    els.restart.addEventListener("click", function () {
+      if (!confirmRestart("重新开始本轮会清空本轮已作答记录，题目会重新打乱。确定继续吗？")) return;
+      startNewRound();
+    });
+    els.tabQuiz.addEventListener("click", function () { setTab("quiz", { scroll: true }); });
+    els.tabReview.addEventListener("click", function () { setTab("review", { scroll: true }); });
+    els.mount.addEventListener("click", handleMountClick);
+    els.mount.addEventListener("input", handleMountInput);
+  }
+
+  function init() {
+    state = loadState();
+    if (!state) {
+      state = defaultState();
+      state.order = buildOrder(state.filter, state.shuffle);
+    }
+    initControls();
+    setTab(state.tab);
+    if (state.tab === "review") initReview();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
